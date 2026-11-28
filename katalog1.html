@@ -422,16 +422,73 @@
             background-color: #000000;
         }
 
-        @media (max-width: 600px) {
-            .navbar { padding: 15px 20px; }
-            .catalog-container { padding: 0 16px; }
-            .catalog-layout { flex-direction: column; gap: 24px; }
-            .category-sidebar { width: 100%; }
-            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-            .product-card { padding: 12px; }
-            .product-img { max-width: 100%; height: 110px; }
-            .btn-add-cart { font-size: 14px; padding: 8px; }
-            .footer-content { grid-template-columns: 1fr; padding: 0 20px; gap: 24px; }
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+
+            .catalog-container {
+                padding: 30px 16px;
+            }
+            .catalog-layout {
+                flex-direction: column;
+                gap: 24px;
+            }
+            .category-sidebar {
+                width: 100%;
+            }
+            
+            .page-title {
+                font-size: 18px;
+            }
+            .sort-box {
+            font-size: 12px;
+            }
+            .sort-box select {
+            font-size: 12px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .product-card {
+                padding: 12px;
+            }
+
+            .product-img {
+                max-width: 100%;
+                height: 110px;
+            }
+
+            .btn-add-cart {
+                width: 100%;
+                font-size: 14px;
+                padding: 8px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+                gap: 24px;
+            }
+
+            .toast {
+                left: 10px;
+                right: 10px;
+                bottom: 16px;
+                text-align: center;
+            }   
         }
     </style>
 </head>

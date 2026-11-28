@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Admin Kelola Produk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        display: flex;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #DFE8F2 0%, #7F9DBE 100%);
+        color: #25292f;
+    }
+    .sidebar {
+        width: 220px;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        flex-shrink: 0;
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 24px 28px 24px;
+    }
+
+    .logo-img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    .logo-text h2 {
+        font-size: 13px;
+        font-weight: 700;
+        color: #062C5E;
+        line-height: 1.2;
+    }
+
+    .logo-text p {
+        font-size: 10px;
+        color: #526886;
+        margin-top: 2px;
+    }
+
+    .nav-menu {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-item a {
+        display: block;
+        padding: 14px 28px;
+        font-size: 13px;
+        font-weight: 400;
+        color: #334155;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .nav-item a:hover {
+        background-color: #f1f5f9;
+        color: #062C5E;
+    }
+
+    .nav-item.active a {
+        background-color: #93abc7;
+        color: #062C5E;
+        font-weight: 500;
+    }
+
+    .logout-wrapper {
+        padding: 0 28px 10px 28px;
+    }
+
+    .btn-logout {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        border: none;
+        outline: none;
+        font-size: 13px;
+        font-weight: 400;
+        color: #1e293b;
+        cursor: pointer;
+        padding: 8px 0;
+        transition: color 0.2s ease, transform 0.1s ease;
+        user-select: none;
+    }
+
+    .btn-logout svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        transition: stroke 0.15s ease;
+    }
+
+    .btn-logout:hover {
+        color: #199FD4;
+        background: transparent !important;
+    }
+
+    .btn-logout:active {
+        color: #199FD4;
+        background: transparent !important;
+        transform: scale(0.97);
+    }
+    .main-container {
+        flex: 1;
+        padding: 28px 40px;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .top-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .page-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #000000;
+    }
+
+    .admin-profile-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: #000000;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 6px 6px;
+        border-radius: 20px;
+        transition: color 0.2s ease;
+    }
+
+    .admin-icon-circle {
+        width: 25px;
+        height: 25px;
+        border: 1.6px solid #000000;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 0.2s ease;
+    }
+    .admin-profile-btn:hover {
+        color: #199FD4;
+    }
+
+    .admin-profile-btn:hover .admin-icon-circle {
+        border-color: #199FD4;
+    }
+    .action-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 620px;
+    }
+    .search-box input {
+        width: 566px;
+        height: 36;
+        background-color: #ffffff;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 44px 10px 22px;
+        font-size: 13px;
+        color: #000000;
+        outline: none;
+    }
+    .search-box input::placeholder {
+        color: #787878;
+    }
+    .search-box i {
+        position: absolute;
+        right: 73px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #787878;
+        font-size: 13px;
+    }
+    .btn-add {
+        background-color: #3A5B86;
+        color: #ffffff;
+        border: none;
+        padding: 8px 19px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .btn-add:hover {
+        background-color: #233751;
+    }
+    .table-panel {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 10px 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .product-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .product-table th, 
+    .product-table td {
+        padding: 13px 12px;
+        text-align: center;
+        border-bottom: 1.5px solid #c1c7ce;
+        font-size: 13px;
+    }
+    .product-table th {
+        color: #64748b;
+        font-weight: 600;
+    }
+
+    .product-table tr:last-child td {
+        border-bottom: none;
+    }
+    .product-img {
+        width: 67px;
+        height: 67px;
+        border-radius: 5px;
+        object-fit: cover;
+    }
+    .btn-action {
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1.5px solid #000000;
+        background: #ffffff;
+        transition: all 0.2s;
+    }
+
+    .btn-edit {
+        color: #000000;
+        margin-right: 4px;
+    }
+
+    .btn-edit:hover {
+        background: #d2d2d2;
+    }
+
+    .btn-delete {
+        color: #000000;
+        border-color: #000000;
+    }
+
+    .btn-delete:hover {
+        background: #d2d2d2;
+    }
+    .pagination {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: auto;
+        padding-top: 30px;
+    }
+    .pagination-box {
+        display: inline-flex;
+        border: 1.5px solid #A8A8A8;
+        border-radius: 5px;
+        overflow: hidden;
+        background-color: #ffffff;
+    }
+    .page-btn-num {
+        width: 30px;
+        height: 28px;
+        border: none;
+        border-right: 1px solid #A8A8A8;
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 13px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .page-btn {
+        width: 30px;
+        height: 28px;
+        border: none;
+        border-right: 1.5px solid #A8A8A8;
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+    }
+    .page-btn:last-child {
+        border-right: none;
+    }
+    .page-btn:hover {
+        background-color: #dadada;
+    }
+
+    .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 35px 40px;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 25px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-modal-batal {
+            background-color: #062C5E;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-modal-batal:hover {
+            background-color: #041d40;
+        }
+
+        .btn-modal-danger {
+            background-color: #DA1D20;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-modal-danger:hover {
+            background-color: #ba1b1e;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .modal-input:focus {
+            border-color: #199FD4;
+        }
+        .toast-notif {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #062C5E;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 10000;
+        }
+
+        .toast-notif.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 16px 0;
+                flex-direction: column;
+            }
+            .logo-container {
+                padding: 0 20px 16px 20px;
+                justify-content: center;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                padding: 0 12px;
+            }
+            .nav-item a {
+                padding: 8px 12px;
+                font-size: 11px;
+                border-radius: 6px;
+            }
+            .logout-wrapper {
+                padding: 12px 20px 0 20px;
+                text-align: center;
+            }
+            .main-container {
+                padding: 20px 16px;
+            }
+            .top-header {
+                margin-bottom: 20px;
+            }
+            .page-title {
+                font-size: 18px;
+            }
+            .action-bar {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+            .search-box {
+                max-width: 100%;
+            }
+            .search-box input {
+                width: 100%;
+            }
+            .search-box i {
+                right: 20px;
+            }
+            .btn-add {
+                width: 100%;
+                text-align: center;
+                padding: 10px;
+            }
+            .table-panel {
+                padding: 10px;
+                overflow-x: auto;
+            }
+            .product-table th, .product-table td {
+                padding: 10px 8px;
+                font-size: 11px;
+            }
+            .product-img {
+                width: 45px;
+                height: 45px;
+            }
+            .modal-box {
+                padding: 24px 20px;
+                max-width: 320px;
+                width: 85%;
+            }
+            .toast-notif {
+                left: 50%;
+                transform: translateX(-50%) translateY(100px);
+                max-width: 90%;
+                text-align: center;
+                font-size: 13px;
+            }
+            .toast-notif.show {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div>
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo Frozzy" class="logo-img">
+                <div class="logo-text">
+                    <h2>Frozzy</h2>
+                    <p>Freshly Frozen, Ready to Serve</p>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item active"><a href="produk.html">Kelola Produk</a></li>
+                <li class="nav-item"><a href="pesanan-admin.html">Kelola Pesanan</a></li>
+                <li class="nav-item"><a href="pengguna.html">Kelola Data Pengguna</a></li>
+                <li class="nav-item"><a href="laporan.html">Laporan</a></li>
+            </ul>
+        </div>
+
+        <div class="logout-wrapper">
+            <button type="button" class="btn-logout" id="btnLogout">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Keluar</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-container">
+        <header class="top-header">
+            <h1 class="page-title">Kelola Data Produk</h1>
+            
+            <a href="profil-admin.html" class="admin-profile-btn" title="Buka Profil Admin">
+                <div class="admin-icon-circle">
+                    <i class="fa-regular fa-user" style="font-size: 11px;"></i>
+                </div>
+                <span>Admin</span>
+            </a>
+        </header>
+        <div class="action-bar">
+            <div class="search-box">
+                <input type="text" placeholder="Cari nama produk">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <button class="btn-add" id="btnAddProduct">+ Tambah Produk Baru</button>
+        </div>
+        <div class="table-panel">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th style="width: 130px;">Gambar Produk</th>
+                        <th>Nama Produk</th>
+                        <th>Stok</th>
+                        <th>Kategori Produk</th>
+                        <th>Harga Produk</th>
+                        <th style="width: 140px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <tr>
+                        <td><img src="nugget.png" alt="Chicken Nugget" class="product-img" onerror="this.style.background='#cbd5e1'"></td>
+                        <td><strong>Chicken Nugget 300g</strong></td>
+                        <td>35</td>
+                        <td>Olahan Daging & Sapi</td>
+                        <td>Rp 35.000</td>
+                        <td>
+                            <button class="btn-action btn-edit">Edit</button>
+                            <button class="btn-action btn-delete">Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="bakso.png" alt="Bakso Ayam" class="product-img" onerror="this.style.background='#cbd5e1'"></td>
+                        <td><strong>Bakso Ayam 500g</strong></td>
+                        <td>25</td>
+                        <td>Olahan Daging & Sapi</td>
+                        <td>Rp 28.000</td>
+                        <td>
+                            <button class="btn-action btn-edit">Edit</button>
+                            <button class="btn-action btn-delete">Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="kentang.png" alt="French Fries" class="product-img" onerror="this.style.background='#cbd5e1'"></td>
+                        <td><strong>French Fries 1kg</strong></td>
+                        <td>15</td>
+                        <td>Sayur & Buah</td>
+                        <td>Rp 27.000</td>
+                        <td>
+                            <button class="btn-action btn-edit">Edit</button>
+                            <button class="btn-action btn-delete">Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="sosis.png" alt="Sosis Sapi" class="product-img" onerror="this.style.background='#cbd5e1'"></td>
+                        <td><strong>Sosis Sapi 400g</strong></td>
+                        <td>30</td>
+                        <td>Olahan Daging & Sapi</td>
+                        <td>Rp 38.000</td>
+                        <td>
+                            <button class="btn-action btn-edit">Edit</button>
+                            <button class="btn-action btn-delete">Hapus</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <div class="pagination-box">
+                <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="page-btn-num">1</button>
+                <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </main>
+        <div class="modal-overlay" id="customModal">
+        <div class="modal-box" id="modalBoxContent">
+        </div>
+    </div>
+    <div class="toast-notif" id="toastNotif">Berhasil!</div>
+    <script>
+    const searchInput = document.querySelector('.search-box input');
+    const tableBody = document.getElementById('productTableBody');
+    const btnAddProduct = document.getElementById('btnAddProduct');
+    const customModal = document.getElementById('customModal');
+    const modalBoxContent = document.getElementById('modalBoxContent');
+    const toastNotif = document.getElementById('toastNotif');
+
+    // Fungsi untuk menampilkan Toast
+    function showToast(message) {
+        toastNotif.textContent = message;
+        toastNotif.classList.add('show');
+        setTimeout(() => {
+            toastNotif.classList.remove('show');
+        }, 2000);
+    }
+
+    // --- LOCALSTORAGE: MUAT DATA SAAT HALAMAN DIBUKA ---
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedProducts = localStorage.getItem('frozzy_products');
+        if (savedProducts) {
+            tableBody.innerHTML = savedProducts;
+            // Pasang ulang event listener untuk tombol edit & hapus pada data yang dimuat
+            tableBody.querySelectorAll('tr').forEach(row => initRowActions(row));
+        }
+    });
+
+    // --- LOCALSTORAGE: SIMPAN DATA TERBARU ---
+    function saveProductsToStorage() {
+        localStorage.setItem('frozzy_products', tableBody.innerHTML);
+    }
+
+    // 1. Fitur Pencarian (Search)
+    searchInput.addEventListener('input', (e) => {
+        const keyword = e.target.value.toLowerCase();
+        const rows = tableBody.querySelectorAll('tr');
+
+        rows.forEach(row => {
+            const productName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+            if (productName.includes(keyword)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+
+    // 2. Fungsi Tombol Edit & Hapus pada Baris Tabel
+    function initRowActions(row) {
+        const btnEdit = row.querySelector('.btn-edit');
+        const btnDelete = row.querySelector('.btn-delete');
+
+        // Pop-up Modal Hapus Produk
+        btnDelete.addEventListener('click', () => {
+            const name = row.querySelector('td:nth-child(2)').textContent;
+            modalBoxContent.innerHTML = `
+                <p class="modal-text">Apakah Anda yakin ingin menghapus produk "${name}"?</p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-modal-batal" onclick="tutupModal()">Batal</button>
+                    <button type="button" class="btn-modal-danger" id="confirmActionBtn">Hapus</button>
+                </div>
+            `;
+            customModal.classList.add('show');
+
+            document.getElementById('confirmActionBtn').onclick = () => {
+                row.remove();
+                saveProductsToStorage(); // Simpan perubahan ke localStorage
+                tutupModal();
+                showToast(`Produk "${name}" berhasil dihapus!`);
+            };
+        });
+
+        // Pop-up Modal Edit Produk
+        btnEdit.addEventListener('click', () => {
+            const nameCol = row.querySelector('td:nth-child(2) strong');
+            const stockCol = row.querySelector('td:nth-child(3)');
+            const categoryCol = row.querySelector('td:nth-child(4)');
+            const priceCol = row.querySelector('td:nth-child(5)');
+
+            modalBoxContent.innerHTML = `
+                <p class="modal-text" style="font-weight:700; margin-bottom:15px;">Edit Data Produk</p>
+                <input type="text" id="editName" class="modal-input" value="${nameCol.textContent}" placeholder="Nama Produk">
+                <input type="number" id="editStock" class="modal-input" value="${stockCol.textContent}" placeholder="Stok">
+                <input type="text" id="editCategory" class="modal-input" value="${categoryCol.textContent}" placeholder="Kategori">
+                <input type="text" id="editPrice" class="modal-input" value="${priceCol.textContent}" placeholder="Harga">
+                <div class="modal-actions">
+                    <button type="button" class="btn-modal-batal" onclick="tutupModal()">Batal</button>
+                    <button type="button" class="btn-modal-danger" style="background-color:#3A5B86;" id="confirmEditBtn">Simpan</button>
+                </div>
+            `;
+            customModal.classList.add('show');
+
+            document.getElementById('confirmEditBtn').onclick = () => {
+                const newName = document.getElementById('editName').value;
+                const newStock = document.getElementById('editStock').value;
+                const newCategory = document.getElementById('editCategory').value;
+                const newPrice = document.getElementById('editPrice').value;
+
+                if (newName && newStock && newCategory && newPrice) {
+                    nameCol.textContent = newName;
+                    stockCol.textContent = newStock;
+                    categoryCol.textContent = newCategory;
+                    priceCol.textContent = newPrice;
+                    saveProductsToStorage(); // Simpan perubahan ke localStorage
+                    tutupModal();
+                    showToast('Perubahan produk berhasil disimpan!');
+                }
+            };
+        });
+    }
+
+    // Terapkan ke baris tabel bawaan saat pertama kali dimuat
+    tableBody.querySelectorAll('tr').forEach(row => initRowActions(row));
+
+    // 3. Fitur Tambah Produk Baru dengan Modal
+    btnAddProduct.addEventListener('click', () => {
+        modalBoxContent.innerHTML = `
+            <p class="modal-text" style="font-weight:700; margin-bottom:15px;">Tambah Produk Baru</p>
+            <input type="text" id="addName" class="modal-input" placeholder="Nama Produk">
+            <input type="number" id="addStock" class="modal-input" placeholder="Jumlah Stok">
+            <input type="text" id="addCategory" class="modal-input" placeholder="Kategori Produk">
+            <input type="text" id="addPrice" class="modal-input" placeholder="Harga (Contoh: Rp 35.000)">
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-batal" onclick="tutupModal()">Batal</button>
+                <button type="button" class="btn-modal-danger" style="background-color:#3A5B86;" id="confirmAddBtn">Tambah</button>
+            </div>
+        `;
+        customModal.classList.add('show');
+
+        document.getElementById('confirmAddBtn').onclick = () => {
+            const name = document.getElementById('addName').value;
+            const stock = document.getElementById('addStock').value;
+            const category = document.getElementById('addCategory').value;
+            const price = document.getElementById('addPrice').value;
+
+            if (name && stock && category && price) {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td><img src="default.png" alt="${name}" class="product-img" onerror="this.style.background='#cbd5e1'"></td>
+                    <td><strong>${name}</strong></td>
+                    <td>${stock}</td>
+                    <td>${category}</td>
+                    <td>${price}</td>
+                    <td>
+                        <button class="btn-action btn-edit">Edit</button>
+                        <button class="btn-action btn-delete">Hapus</button>
+                    </td>
+                `;
+                tableBody.appendChild(newRow);
+                initRowActions(newRow);
+                saveProductsToStorage(); // Simpan data baru ke localStorage
+                tutupModal();
+                showToast('Produk baru berhasil ditambahkan!');
+            }
+        };
+    });
+
+    // 4. Tombol Keluar (Logout) dengan Modal Pop-up
+    document.getElementById('btnLogout').addEventListener('click', () => {
+        modalBoxContent.innerHTML = `
+            <p class="modal-text">Apakah Anda yakin ingin keluar dari akun?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-batal" onclick="tutupModal()">Batal</button>
+                <button type="button" class="btn-modal-danger" id="confirmLogoutBtn">Keluar</button>
+            </div>
+        `;
+        customModal.classList.add('show');
+
+        document.getElementById('confirmLogoutBtn').onclick = () => {
+            showToast('Berhasil keluar dari akun');
+            setTimeout(() => {
+                window.location.href = 'login-admin.html';
+            }, 1200);
+        };
+    });
+
+    // Fungsi Global untuk Menutup Modal
+    function tutupModal() {
+        customModal.classList.remove('show');
+    }
+</script>
+</body>
+</html>

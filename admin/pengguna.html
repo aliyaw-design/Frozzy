@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Admin Kelola Data Pengguna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #DFE8F2 0%, #7F9DBE 100%);
+            color: #25292f;
+        }
+        .sidebar {
+            width: 220px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            flex-shrink: 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 24px 28px 24px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .logo-text h2 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #062C5E;
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: #526886;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 14px 28px;
+            font-size: 13px;
+            font-weight: 400;
+            color: #334155;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item a:hover {
+            background-color: #f1f5f9;
+            color: #062C5E;
+        }
+
+        .nav-item.active a {
+            background-color: #93abc7;
+            color: #062C5E;
+            font-weight: 500;
+        }
+
+        .logout-wrapper {
+            padding: 0 28px 10px 28px;
+        }
+
+        .btn-logout {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 13px;
+            font-weight: 400;
+            color: #1e293b;
+            cursor: pointer;
+            padding: 8px 0;
+            transition: color 0.2s ease;
+        }
+
+        .btn-logout:hover {
+            color: #199FD4;
+        }
+
+        .main-container {
+            flex: 1;
+            margin: 20px;
+            padding: 28px 40px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .admin-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #000000;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .admin-icon-circle {
+            width: 25px;
+            height: 25px;
+            border: 1.6px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s ease;
+        }
+        .admin-profile-btn:hover {
+            color: #199FD4;
+        }
+
+        .admin-profile-btn:hover .admin-icon-circle {
+            border-color: #199FD4;
+        }
+        
+        .filter-section {
+            margin-bottom: 25px;
+        }
+
+        .search-box-admin {
+            position: relative;
+            max-width: 100%;
+        }
+
+        .search-box-admin input {
+            width: 566px;
+            height: 36px;
+            background-color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 44px 12px 22px;
+            font-size: 13px;
+            color: #000000;
+            outline: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .search-box-admin input::placeholder {
+            color: #787878;
+        }
+        
+        .search-box-admin i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #787878;
+            font-size: 13px;
+        }
+        .table-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 10px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            flex: 1;
+        }
+
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .order-table th {
+            font-size: 13px;
+            text-align: center;
+            font-weight: 600;
+            color: #64748b;
+            padding: 13px 16px;
+            border-bottom: 1.5px solid #c1c7ce;
+        }
+
+        .order-table td {
+            font-size: 13px;
+            text-align: center;
+            font-weight: 400;
+            color: #000000;
+            padding: 13px 16px;
+            border-bottom: 1.5px solid #c1c7ce;
+        }
+
+        .order-table tr:last-child td {
+            border-bottom: none;
+        }
+        .btn-action {
+            background-color: #ffffff;
+            border: 1.5px solid #000000;
+            color: #000000;
+            border-radius: 6px;
+            padding: 4px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-action:hover {
+            background-color: #d2d2d2;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 35px 40px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 30px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-modal-batal {
+            background-color: #062C5E;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-modal-batal:hover {
+            background-color: #041d40;
+        }
+
+        .btn-modal-hapus, .btn-modal-keluar {
+            background-color: #DA1D20;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-modal-hapus:hover, .btn-modal-keluar:hover {
+            background-color: #ba1b1e;
+        }
+        .toast-notif {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #062C5E;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 10000;
+        }
+
+        .toast-notif.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: auto;
+            padding-top: 30px;
+        }
+        .pagination-box {
+            display: inline-flex;
+            border: 1.5px solid #A8A8A8;
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+        .page-btn-num {
+            width: 30px;
+            height: 28px;
+            border: none;
+            border-right: 1px solid #A8A8A8;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .page-btn {
+            width: 30px;
+            height: 28px;
+            border: none;
+            border-right: 1.5px solid #A8A8A8;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+        .page-btn:last-child {
+            border-right: none;
+        }
+        .page-btn:hover {
+            background-color: #dadada;
+        }
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 16px 0;
+                flex-direction: column;
+            }
+            .logo-container {
+                padding: 0 20px 16px 20px;
+                justify-content: center;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                padding: 0 12px;
+            }
+            .nav-item a {
+                padding: 8px 12px;
+                font-size: 11px;
+                border-radius: 6px;
+            }
+            .logout-wrapper {
+                padding: 12px 20px 0 20px;
+                text-align: center;
+            }
+            .main-container {
+                padding: 20px 16px;
+                margin: 0;
+            }
+            .top-header {
+                margin-bottom: 20px;
+            }
+            .page-title {
+                font-size: 18px;
+            }
+            .search-box-admin input {
+                width: 100%;
+            }
+            .table-card {
+                padding: 10px;
+                overflow-x: auto;
+            }
+            .order-table th, .order-table td {
+                padding: 10px 8px;
+                font-size: 11px;
+            }
+            .modal-box {
+                padding: 24px 30px;
+                max-width: 320px;
+                width: 85%;
+            }
+            .toast-notif {
+                left: 50%;
+                transform: translateX(-50%) translateY(100px);
+                max-width: 90%;
+                text-align: center;
+                font-size: 13px;
+            }
+            .toast-notif.show {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div>
+            <a href="admin-beranda.html" class="logo-container">
+                <img src="logo.png" alt="Logo Frozzy" class="logo-img">
+                <div class="logo-text">
+                    <h2>Frozzy</h2>
+                    <p>Freshly Frozen, Ready to Serve</p>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a href="produk.html">Kelola Produk</a></li>
+                <li class="nav-item"><a href="pesanan-admin.html">Kelola Pesanan</a></li>
+                <li class="nav-item active"><a href="pengguna.html">Kelola Data Pengguna</a></li>
+                <li class="nav-item"><a href="laporan.html">Laporan</a></li>
+            </ul>
+        </div>
+        <div class="logout-wrapper">
+            <button class="btn-logout" onclick="bukaModalLogout(event)">
+                <i class="fa-solid fa-right-from-bracket"></i> Keluar
+            </button>
+        </div>
+    </aside>
+    <main class="main-container">
+        <div class="top-header">
+            <h1 class="page-title">Kelola Data Pengguna</h1>
+            <a href="profil-admin.html" class="admin-profile-btn">
+                <div class="admin-icon-circle">
+                    <i class="fa-regular fa-user" style="font-size: 11px;"></i>
+                </div>
+                <span>Admin</span>
+            </a>
+        </div>
+    
+        <div class="filter-section">
+            <div class="search-box-admin">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-user" placeholder="Cari nama atau email pelanggan..." onkeyup="searchUsers()" style="padding-left: 44px; padding-right: 22px;">
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Nama Lengkap</th>
+                        <th style="width: 35%;">Email</th>
+                        <th style="width: 25%;">Hak Akses</th>
+                        <th style="width: 15%;">Control Akses</th>
+                    </tr>
+                </thead>
+                <tbody id="user-tbody">
+                    <tr>
+                        <td>Budi Santoso</td>
+                        <td>budi.santoso@gmail.com</td>
+                        <td>Pelanggan</td>
+                        <td><button class="btn-action" onclick="bukaModalHapus(this)">Hapus</button></td>
+                    </tr>
+                    <tr>
+                        <td>Qonita Nur</td>
+                        <td>qonita.nur@gmail.com</td>
+                        <td>Pelanggan</td>
+                        <td><button class="btn-action" onclick="bukaModalHapus(this)">Hapus</button></td>
+                    </tr>
+                    <tr>
+                        <td>Ahmad Fauzi</td>
+                        <td>ahmad.fauzi@gmail.com</td>
+                        <td>Pelanggan</td>
+                        <td><button class="btn-action" onclick="bukaModalHapus(this)">Hapus</button></td>
+                    </tr>
+                    <tr>
+                        <td>Rama Dika</td>
+                        <td>rama.dika@gmail.com</td>
+                        <td>Pelanggan</td>
+                        <td><button class="btn-action" onclick="bukaModalHapus(this)">Hapus</button></td>
+                    </tr>
+                    <tr>
+                        <td>Bilqis Maulida</td>
+                        <td>bilqis.maulida@frozzy.id</td>
+                        <td>Admin</td>
+                        <td><button class="btn-action" onclick="bukaModalHapus(this)">Hapus</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <div class="pagination-box">
+                <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="page-btn-num">1</button>
+                <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </main>
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-box">
+            <p class="modal-text" id="modal-text-msg">Apakah Anda yakin ingin menghapus akun pengguna ini?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-batal" onclick="tutupModalHapus()">Batal</button>
+                <button type="button" class="btn-modal-hapus" id="btnConfirmDelete">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-box">
+            <p class="modal-text">Apakah Anda yakin ingin keluar dari akun?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-batal" onclick="tutupModalLogout()">Batal</button>
+                <button type="button" class="btn-modal-keluar" onclick="eksekusiLogout()">Keluar</button>
+            </div>
+        </div>
+    </div>
+    <div class="toast-notif" id="toastNotif">Notifikasi</div>
+    <script>
+        let selectedRow = null;
+
+        // Fungsi Toast Notifikasi Umum
+        function showToast(pesan) {
+            const toast = document.getElementById('toastNotif');
+            if (toast) {
+                toast.innerText = pesan;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            }
+        }
+
+        // 1. Fungsi Pencarian (Search Bar)
+        function searchUsers() {
+            const keyword = document.getElementById('search-user').value.toLowerCase();
+            const rows = document.querySelectorAll('#user-tbody tr');
+
+            rows.forEach(row => {
+                const textBaris = row.innerText.toLowerCase();
+                if (textBaris.includes(keyword)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // 2. Buka Modal Custom Hapus
+        function bukaModalHapus(button) {
+            selectedRow = button.closest('tr');
+            const namaPelanggan = selectedRow.cells[0].innerText;
+            
+            document.getElementById('modal-text-msg').innerText = `Apakah Anda yakin ingin menghapus akun pengguna "${namaPelanggan}"?`;
+            document.getElementById('deleteModal').classList.add('show');
+        }
+
+        // 3. Tutup Modal Custom Hapus
+        function tutupModalHapus() {
+            document.getElementById('deleteModal').classList.remove('show');
+            selectedRow = null;
+        }
+
+        // 4. Eksekusi Hapus saat tombol Hapus di modal ditekan
+        document.getElementById('btnConfirmDelete').addEventListener('click', () => {
+            if (selectedRow) {
+                selectedRow.remove();
+                tutupModalHapus();
+                showToast('Pengguna berhasil dihapus');
+            }
+        });
+
+        // 5. Logika Pop-up Modal Keluar (Logout)
+        function bukaModalLogout(e) {
+            e.preventDefault();
+            const modal = document.getElementById('logoutModal');
+            if (modal) modal.classList.add('show');
+        }
+
+        function tutupModalLogout() {
+            const modal = document.getElementById('logoutModal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        function eksekusiLogout() {
+            tutupModalLogout();
+            localStorage.removeItem('frozzy_is_logged_in');
+            showToast('Berhasil keluar dari akun');
+            setTimeout(() => {
+                window.location.href = 'login-admin.html';
+            }, 1200);
+        }
+    </script>
+</body>
+</html>

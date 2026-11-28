@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Admin Kelola Pesanan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        display: flex;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #DFE8F2 0%, #7F9DBE 100%);
+        color: #25292f;
+    }
+    .sidebar {
+        width: 220px;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        flex-shrink: 0;
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 24px 28px 24px;
+    }
+
+    .logo-img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    .logo-text h2 {
+        font-size: 13px;
+        font-weight: 700;
+        color: #062C5E;
+        line-height: 1.2;
+    }
+
+    .logo-text p {
+        font-size: 10px;
+        color: #526886;
+        margin-top: 2px;
+    }
+
+    .nav-menu {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-item a {
+        display: block;
+        padding: 14px 28px;
+        font-size: 13px;
+        font-weight: 400;
+        color: #334155;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .nav-item a:hover {
+        background-color: #f1f5f9;
+        color: #062C5E;
+    }
+
+    .nav-item.active a {
+        background-color: #93abc7;
+        color: #062C5E;
+        font-weight: 500;
+    }
+
+    .logout-wrapper {
+        padding: 0 28px 10px 28px;
+    }
+
+    .btn-logout {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        border: none;
+        outline: none;
+        font-size: 13px;
+        font-weight: 400;
+        color: #1e293b;
+        cursor: pointer;
+        padding: 8px 0;
+        transition: color 0.2s ease, transform 0.1s ease;
+        user-select: none;
+    }
+
+    .btn-logout svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        transition: stroke 0.15s ease;
+    }
+
+    .btn-logout:hover {
+        color: #199FD4;
+        background: transparent !important;
+    }
+
+    .btn-logout:active {
+        color: #199FD4;
+        background: transparent !important;
+        transform: scale(0.97);
+    }
+    .main-container {
+        flex: 1;
+        padding: 28px 40px;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .top-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .page-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #000000;
+    }
+
+    .admin-profile-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: #000000;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 6px 6px;
+        border-radius: 20px;
+        transition: color 0.2s ease;
+    }
+
+    .admin-icon-circle {
+        width: 25px;
+        height: 25px;
+        border: 1.6px solid #000000;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 0.2s ease;
+    }
+    .admin-profile-btn:hover {
+        color: #199FD4;
+    }
+
+    .admin-profile-btn:hover .admin-icon-circle {
+        border-color: #199FD4;
+    }
+    .filter-section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .status-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .tab-btn {
+        background-color: #446B9F;
+        color: #ffffff;
+        border: none;
+        border-radius: 25px;
+        padding: 7px 30px;
+        font-size: 13px;
+        font-weight: 400;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .tab-btn:hover {
+        background-color: #143F78;
+    }
+
+    .tab-btn.active {
+        background-color: #143F78;
+    }
+    .search-box-admin {
+        position: relative;
+        max-width: 100%;
+    }
+
+    .search-box-admin input {
+        width: 566px;
+        height: 36;
+        background-color: #ffffff;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 44px 10px 22px;
+        font-size: 13px;
+        color: #000000;
+        outline: none;
+    }
+
+    .search-box-admin input::placeholder {
+        color: #787878;
+    }
+    .search-box-admin i {
+        position: absolute;
+        right: 73px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #787878;
+        font-size: 13px;
+    }
+    .table-card {
+        background-color: #ffffff;
+        border-radius: 10px;
+        padding: 10px 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        flex: 1;
+    }
+
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+    }
+
+    .order-table th {
+        font-size: 13px;
+        font-weight: 600;
+        color: #64748b;
+        padding: 13px 12px;
+        border-bottom: 1.5px solid #c1c7ce;
+    }
+
+    .order-table td {
+        font-size: 13px;
+        font-weight: 400;
+        color: #000000;
+        padding: 13px 12px;
+        border-bottom: 1.5px solid #c1c7ce;
+    }
+
+    .order-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.35);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        animation: fadeInModal 0.2s ease;
+    }
+
+    .modal-overlay.show {
+        display: flex;
+    }
+
+    .modal-box {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 440px;
+        border-radius: 8px;
+        padding: 36px 32px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        transform: scale(0.95);
+        animation: popUp 0.2s ease forwards;
+    }
+
+    .modal-message {
+        font-size: 13px;
+        font-weight: 500;
+        color: #000000;
+        margin-bottom: 22px;
+        line-height: 1.5;
+    }
+
+    .modal-input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 24px;
+        outline: none;
+        text-align: center;
+    }
+
+    .modal-input:focus {
+        border-color: #143F78;
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .btn-modal-batal {
+        background-color: #143F78;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 28px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .btn-modal-batal:hover {
+        background-color: #0e2d57;
+    }
+
+    .btn-modal-confirm {
+        background-color: #DA1D20;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 28px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .btn-modal-confirm:hover {
+        background-color: #b3171a;
+    }
+
+    @keyframes fadeInModal {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes popUp {
+        to { transform: scale(1); }
+    }
+
+    .btn-action {
+        background-color: #ffffff;
+        border: 1.5px solid #000000;
+        color: #000000;
+        border-radius: 6px;
+        padding: 3px 8px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-action:hover {
+        background-color: #d2d2d2;
+    }
+    .pagination {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: auto;
+        padding-top: 30px;
+    }
+    .pagination-box {
+        display: inline-flex;
+        border: 1.5px solid #A8A8A8;
+        border-radius: 5px;
+        overflow: hidden;
+        background-color: #ffffff;
+    }
+    .page-btn-num {
+        width: 30px;
+        height: 28px;
+        border: none;
+        border-right: 1px solid #A8A8A8;
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 13px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .page-btn {
+        width: 30px;
+        height: 28px;
+        border: none;
+        border-right: 1.5px solid #A8A8A8;
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+    }
+    .page-btn:last-child {
+        border-right: none;
+    }
+    .page-btn:hover {
+        background-color: #dadada;
+    }
+    @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 16px 0;
+                flex-direction: column;
+            }
+            .logo-container {
+                padding: 0 20px 16px 20px;
+                justify-content: center;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                padding: 0 12px;
+            }
+            .nav-item a {
+                padding: 8px 12px;
+                font-size: 11px;
+                border-radius: 6px;
+            }
+            .logout-wrapper {
+                padding: 12px 20px 0 20px;
+                text-align: center;
+            }
+            .main-container {
+                padding: 20px 16px;
+            }
+            .top-header {
+                margin-bottom: 20px;
+            }
+            .page-title {
+                font-size: 18px;
+            }
+            .status-tabs {
+                gap: 6px;
+            }
+            .tab-btn {
+                padding: 6px 14px;
+                font-size: 11px;
+            }
+            .search-box-admin input {
+                width: 100%;
+            }
+            .search-box-admin i {
+                right: 20px;
+            }
+            .table-card {
+                padding: 10px;
+                overflow-x: auto;
+            }
+            .order-table th, .order-table td {
+                padding: 10px 8px;
+                font-size: 11px;
+            }
+            .modal-box {
+                padding: 24px 20px;
+                max-width: 320px;
+                width: 85%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div>
+            <a href="admin-beranda.html" style="text-decoration: none;" class="logo-container">
+                <img src="logo.png" alt="Logo Frozzy" class="logo-img">
+                <div class="logo-text">
+                    <h2>Frozzy</h2>
+                    <p>Freshly Frozen, Ready to Serve</p>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a href="produk.html">Kelola Produk</a></li>
+                <li class="nav-item active"><a href="pesanan-admin.html">Kelola Pesanan</a></li>
+                <li class="nav-item"><a href="pengguna.html">Kelola Data Pengguna</a></li>
+                <li class="nav-item"><a href="laporan.html">Laporan</a></li>
+            </ul>
+        </div>
+        <div class="logout-wrapper">
+            <button class="btn-logout" id="btnLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Keluar
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-container">
+        <div class="top-header">
+            <h1 class="page-title">Kelola Pesanan</h1>
+            <a href="profil-admin.html" class="admin-profile-btn">
+                <div class="admin-icon-circle">
+                    <i class="fa-regular fa-user" style="font-size: 11px;"></i>
+                </div>
+                <span>Admin</span>
+            </a>
+        </div>
+        <div class="filter-section">
+            <div class="status-tabs">
+                <button class="tab-btn active" onclick="filterStatus('all', this)">Semua</button>
+                <button class="tab-btn" onclick="filterStatus('Menunggu Pembayaran', this)">Menunggu Pembayaran</button>
+                <button class="tab-btn" onclick="filterStatus('Diproses', this)">Diproses</button>
+                <button class="tab-btn" onclick="filterStatus('Dikirim', this)">Dikirim</button>
+                <button class="tab-btn" onclick="filterStatus('Selesai', this)">Selesai</button>
+                <button class="tab-btn" onclick="filterStatus('Dibatalkan', this)">Dibatalkan</button>
+            </div>
+
+            <div class="search-box-admin">
+                <input type="text" id="search-input" placeholder="Cari nama pesanan atau pelanggan..." onkeyup="searchOrders()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>ID Pesanan</th>
+                        <th>Pelanggan</th>
+                        <th>Detail Pembelian</th>
+                        <th>Total Pembayaran</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="order-tbody">
+                    <tr data-status="Dikirim">
+                        <td>#TRX-0041</td>
+                        <td>Budi Santoso</td>
+                        <td>2&times; Chicken Nugget 500g</td>
+                        <td>Rp 70.000</td>
+                        <td>Dikirim</td>
+                        <td><button class="btn-action" onclick="prosesAksi(this, 'Dikirim')">Lacak Resi</button></td>
+                    </tr>
+                    <tr data-status="Diproses">
+                        <td>#TRX-0042</td>
+                        <td>Qonita Nur</td>
+                        <td>1&times; Sosis Sapi 400g</td>
+                        <td>Rp 38.000</td>
+                        <td>Diproses</td>
+                        <td><button class="btn-action" onclick="prosesAksi(this, 'Diproses')">Kirim Barang</button></td>
+                    </tr>
+                    <tr data-status="Diproses">
+                        <td>#TRX-0043</td>
+                        <td>Ahmad Fauzi</td>
+                        <td>1&times; French Fries 1kg</td>
+                        <td>Rp 27.000</td>
+                        <td>Diproses</td>
+                        <td><button class="btn-action" onclick="prosesAksi(this, 'Diproses')">Kirim Barang</button></td>
+                    </tr>
+                    <tr data-status="Dikirim">
+                        <td>#TRX-0044</td>
+                        <td>Rama Dika</td>
+                        <td>1&times; Bakso Ayam 500g</td>
+                        <td>Rp 28.000</td>
+                        <td>Dikirim</td>
+                        <td><button class="btn-action" onclick="prosesAksi(this, 'Dikirim')">Lacak Resi</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+            <div class="pagination">
+                <div class="pagination-box">
+                    <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="page-btn-num">1</button>
+                    <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+    </main>
+        <div class="modal-overlay" id="customModal">
+            <div class="modal-box">
+                <p class="modal-message" id="modalMessage">Pesan notifikasi di sini</p>
+                <input type="text" class="modal-input" id="modalInputResi" placeholder="Contoh: JNE123456789" style="display: none;">
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-batal" id="btnModalBatal">Batal</button>
+                <button type="button" class="btn-modal-confirm" id="btnModalConfirm">Simpan</button>
+            </div>
+            </div>
+        </div>
+
+    <script>
+    function filterStatus(status, element) {
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        element.classList.add('active');
+
+        const rows = document.querySelectorAll('#order-tbody tr');
+        rows.forEach(row => {
+            const rowStatus = row.getAttribute('data-status');
+            if (status === 'all' || rowStatus === status) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    // 2. Fungsi Pencarian (Search Bar)
+    function searchOrders() {
+        const keyword = document.getElementById('search-input').value.toLowerCase();
+        const rows = document.querySelectorAll('#order-tbody tr');
+
+        rows.forEach(row => {
+            const textBaris = row.innerText.toLowerCase();
+            row.style.display = textBaris.includes(keyword) ? '' : 'none';
+        });
+    }
+
+    // 3. Logika Custom Modal Notifikasi
+    const modal = document.getElementById('customModal');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalInput = document.getElementById('modalInputResi');
+    const btnBatal = document.getElementById('btnModalBatal');
+    const btnConfirm = document.getElementById('btnModalConfirm');
+
+    function tutupModal() {
+        modal.classList.remove('show');
+        modalInput.value = '';
+    }
+
+    btnBatal.addEventListener('click', tutupModal);
+
+    // Tutup jika klik di luar kotak putih
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) tutupModal();
+    });
+
+    // 4. Fungsi Aksi Admin (Kirim Barang & Lacak Resi)
+    function prosesAksi(button, status) {
+        const row = button.closest('tr');
+        const idPesanan = row.cells[0].innerText;
+
+        if (status === 'Diproses') {
+            // Tampilkan modal input resi
+            modalMessage.textContent = `Masukkan Nomor Resi untuk pesanan ${idPesanan}:`;
+            modalInput.style.display = 'block';
+            btnBatal.style.display = 'inline-block';
+            btnConfirm.textContent = 'Kirim';
+            modal.classList.add('show');
+            modalInput.focus();
+
+            btnConfirm.onclick = () => {
+                const noResi = modalInput.value.trim();
+                if (noResi === '') {
+                    modalInput.style.borderColor = '#DA1D20';
+                    return;
+                }
+
+                // Update tabel
+                row.setAttribute('data-status', 'Dikirim');
+                row.cells[4].innerText = 'Dikirim';
+                row.setAttribute('data-resi', noResi); // Simpan resi di atribut baris
+                button.innerText = 'Lacak Resi';
+                button.setAttribute('onclick', `prosesAksi(this, 'Dikirim')`);
+
+                // Ubah tampilan modal jadi notif berhasil
+                modalInput.style.display = 'none';
+                btnBatal.style.display = 'none';
+                modalMessage.textContent = `Nomor resi ${noResi} berhasil disimpan! Status pesanan berubah menjadi Dikirim.`;
+                btnConfirm.textContent = 'Oke';
+                btnConfirm.onclick = tutupModal;
+            };
+
+        } else if (status === 'Dikirim') {
+            // Ambil nomor resi yang tersimpan (atau resi default untuk data awal)
+            const resiTersimpan = row.getAttribute('data-resi') || 'JNE8829104421';
+            
+            modalInput.style.display = 'none';
+            btnBatal.style.display = 'none';
+            modalMessage.innerHTML = `Info Pelacakan Paket <strong>${idPesanan}</strong><br><span style="font-size:13px; color:#526886;">Nomor Resi: ${resiTersimpan} (Sedang dalam perjalanan)</span>`;
+            btnConfirm.textContent = 'Tutup';
+            modal.classList.add('show');
+
+            btnConfirm.onclick = tutupModal;
+        }
+    }
+    const btnLogout = document.getElementById('btnLogout');
+
+    btnLogout.addEventListener('click', () => {
+        modalInput.style.display = 'none'; // Sembunyikan input resi jika sempat tampil
+        btnBatal.style.display = 'inline-block';
+        modalMessage.textContent = 'Apakah Anda yakin ingin keluar dari akun?';
+        btnConfirm.textContent = 'Keluar';
+        modal.classList.add('show');
+
+        // Tombol Konfirmasi ditekan (Keluar)
+        btnConfirm.onclick = () => {
+            modalMessage.textContent = 'Berhasil keluar dari akun';
+            modalInput.style.display = 'none';
+            btnBatal.style.display = 'none';
+            btnConfirm.style.display = 'none'; // Sembunyikan tombol sementara
+
+            // Jeda sebentar lalu pindah ke halaman login
+            setTimeout(() => {
+                window.location.href = 'login-admin.html';
+            }, 1200);
+        };
+    });
+</script>
+</body>
+</html>

@@ -565,10 +565,22 @@
             background-color: #000000;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
             .navbar {
                 padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
             }
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
 
             .catalog-container {
                 padding: 30px 16px;

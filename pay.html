@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Pembayaran Pesanan</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #062C5E;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            color: #062C5E;
+            display: flex;
+            padding: 12px 62px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            align-items: center;
+            gap: 12px;
+            display: flex;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #062C5E;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #062C5E;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color:#062C5E;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #199FD4;
+            font-weight: 600;
+        }
+
+        .nav-icon-link {
+            text-decoration: none;
+            font-size: 14px;
+            align-items: center;
+            color:#062C5E;
+            justify-content: center;
+            display: flex;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+        .nav-icon-link:hover {
+            color: #199FD4;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: #DA1D20;
+            color: white;
+            font-size: 8px;
+            font-weight: 500;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dropdown-user {
+            position: relative;
+            list-style: none;
+        }
+        .dropdown-user::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: transparent;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            border-radius: 0;
+            list-style: none;
+            padding: 11px 0;
+            min-width: 187px;
+            height: 128px;
+            display: none;
+        }
+        .dropdown-user:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            font-size: 13px;
+            color: #7C95B5;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        .dropdown-menu li a:hover {
+            background-color: #C0D7F2;
+            color: #5A779D;
+        }
+
+        /* MAIN CONTENT */
+        .pay-container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        .back-link {
+            font-size: 13px;
+            color: #199FD4;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .back-link:hover {
+            color: #0f78a1;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #062C5E;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .pay-card {
+            background-color: #E6F2FF;
+            border-radius: 14px;
+            padding: 35px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .pay-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #062C5E;
+            margin-bottom: 10px;
+        }
+
+        .pay-total {
+            font-size: 22px;
+            font-weight: 700;
+            color: #DA1D20;
+            margin-bottom: 25px;
+        }
+
+        /* TAMPILAN QRIS */
+        .qris-box {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .qris-box img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        /* TAMPILAN VA / TRANSFER */
+        .va-box {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 450px;
+            margin: 0 auto 20px;
+            text-align: left;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .va-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .va-item:last-child {
+            border-bottom: none;
+        }
+        .va-number {
+            font-weight: 700;
+            color: #062C5E;
+        }
+
+        /* INSTRUKSI / INFO UMUM */
+        .pay-instruction {
+            font-size: 13px;
+            color: #555555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-selesai {
+            background-color: #DA1D20;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-selesai:hover {
+            background-color: #ba1b1e;
+        }
+
+       .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: #ffffff;
+            padding: 36px 45px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            max-width: 440px;
+            width: 90%;
+        }
+
+        .modal-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 28px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .modal-btn {
+            width: 90px;
+            padding: 9px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+        }
+
+        .modal-btn.btn-no {
+            background-color: #193D6B;
+            color: #ffffff;
+        }
+
+        .modal-btn.btn-yes {
+            background-color: #DA1D20;
+            color: #ffffff;
+        }
+
+        .toast-notif {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #506e96;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 10000;
+        }
+        .toast-notif.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            background-color: #062C5E;
+            color: #ffffff;
+            padding: 30px 0 0 0;
+            margin-top: auto;
+        }
+        .footer-content {
+            max-width: 1200px;
+            min-height: 200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .footer-brand p {
+            font-size: 13px;
+            color: #ffffff;
+            margin-top: 12px;
+            line-height: 1.5;
+            max-width: 250px;
+        }
+        .footer-section h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 25px; }
+        .footer-section ul li a { color: #94a3b8; text-decoration: none; font-size: 13px; }
+        .footer-section ul li a:hover { color: #ffffff; }
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .footer-bottom {
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #000000;
+            font-size: 13px;
+            background-color: #000000;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="beranda.html" class="logo-container">
+            <img src="logo.png" alt="Logo Frozzy" class="logo-img">
+            <div class="logo-text">
+                <h1>Frozzy</h1>
+                <p>Freshly Frozen, Ready to Serve</p>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="beranda.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li>
+                <a href="keranjang.html" class="nav-icon-link" title="Keranjang">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+            </li>
+            <li class="dropdown-user">
+                <a href="#" class="nav-icon-link" title="Akun">
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+                <ul class="dropdown-menu" id="user-dropdown">
+                    <li><a href="profil.html"><i class="fa-regular fa-user"></i> Profil Saya</a></li>
+                    <li><a href="pesanan.html"><i class="fa-solid fa-box"></i> Pesanan Saya</a></li>
+                    <li><a href="#" onclick="bukaModalLogout(event)"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="pay-container">
+        <a href="checkout.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
+        <h2 class="page-title">Selesaikan Pembayaran Anda</h2>
+
+        <div class="pay-card" id="payment-content">
+        </div>
+    </main>
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <p class="modal-text">Apakah Anda yakin ingin membatalkan pesanan?</p>
+            <div class="modal-actions">
+                <button class="modal-btn btn-no" onclick="tutupModal()">Tidak</button>
+                <button class="modal-btn btn-yes" onclick="konfirmasiBatalkan()">Ya</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-box" style="padding: 35px 40px; max-width: 420px;">
+            <p class="modal-text" style="color: #062C5E; margin-bottom: 30px;">Apakah Anda yakin ingin keluar dari akun?</p>
+            <div class="modal-actions" style="gap: 15px;">
+                <button type="button" class="modal-btn" style="background-color: #062C5E; color: #fff; width: auto; padding: 10px 28px;" onclick="tutupModalLogout()">Batal</button>
+                <button type="button" class="modal-btn btn-yes" style="width: auto; padding: 10px 28px;" onclick="eksekusiLogout()">Keluar</button>
+            </div>
+        </div>
+    </div>
+    <div class="toast-notif" id="toastLogout">Notifikasi</div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <img src="logo2.png" alt="Frozzy Logo" class="logo-img">
+                    <div class="logo-text"><h1 style="color: #ffffff;">Frozzy</h1></div>
+                </div>
+                <p>Penyedia makanan beku higienis, praktis, &amp; premium</p>
+            </div>
+            <div class="footer-section">
+                <h4>Jelajah</h4>
+                <ul>
+                    <li><a href="beranda.html">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Hubungi Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fa-solid fa-envelope"></i> frozzy@frozen.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Jl. Bromo No. 27, Malang, Jawa Timur</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Ikuti Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-brands fa-instagram"></i> @frozzy.official.mlg</li>
+                    <li><i class="fa-brands fa-tiktok"></i> @frozzy.frozenfood.mlg</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0821-7101-7051</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Copyright &copy; 2026 Frozzy. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Ambil data metode pembayaran dan total harga yang disimpan dari halaman checkout.html
+        const metode = localStorage.getItem('frozzy_metode_pembayaran') || 'qris';
+        const totalHarga = localStorage.getItem('frozzy_total_bayar') || 'Rp 0';
+        const container = document.getElementById('payment-content');
+
+        if (metode === 'qris') {
+            container.innerHTML = `
+                <h3>Scan QRIS untuk Membayar</h3>
+                <div class="pay-total">${totalHarga}</div>
+                <div class="qris-box">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=FROZZY-PAYMENT-QRIS" alt="QRIS Barcode">
+                </div>
+                <p class="pay-instruction">Buka aplikasi GoPay, OVO, DANA, atau m-Banking Anda, lalu scan QR code di atas untuk menyelesaikan pembayaran.</p>
+                <button class="btn-selesai" onclick="selesaiBayar()">Cek Status Pembayaran</button>
+            `;
+        } else if (metode === 'va') {
+            container.innerHTML = `
+                <h3>Transfer Bank / Virtual Account</h3>
+                <div class="pay-total">${totalHarga}</div>
+                <div class="va-box">
+                    <div class="va-item"><span>Bank Tujuan:</span> <strong>BCA Virtual Account</strong></div>
+                    <div class="va-item"><span>Nomor VA:</span> <span class="va-number">8801234567890123</span></div>
+                    <div class="va-item"><span>Nama Penerima:</span> <strong>Frozzy Official</strong></div>
+                </div>
+                <p class="pay-instruction">Lakukan transfer sesuai total tagihan di atas melalui ATM, Internet Banking, atau Mobile Banking.</p>
+                <button class="btn-selesai" onclick="selesaiBayar()">Cek Status Pembayaran</button>
+            `;
+        } else if (metode === 'wallet') {
+            container.innerHTML = `
+                <h3>E-Wallet (ShopeePay / LinkAja / OVO / DANA / GoPay)</h3>
+                <div class="pay-total">${totalHarga}</div>
+                <div class="va-box">
+                    <div class="va-item"><span>Nomor Merchant:</span> <span class="va-number">0812-3456-7890</span></div>
+                    <div class="va-item"><span>Atas Nama:</span> <strong>Frozzy Official</strong></div>
+                </div>
+                <p class="pay-instruction">Gunakan aplikasi e-wallet untuk transfer ke nomor di atas, atau scan barcode pada aplikasi e-wallet Anda.</p>
+                <button class="btn-selesai" onclick="selesaiBayar()">Cek Status Pembayaran</button>
+            `;
+        } else {
+            // COD (Bayar di Tempat)
+            container.innerHTML = `
+                <h3>Bayar di Tempat (COD)</h3>
+                <div class="pay-total">${totalHarga}</div>
+                <p class="pay-instruction">Pesanan Anda akan segera diproses dan dikirimkan ke alamat tujuan. Siapkan uang tunai sejumlah total tagihan saat kurir tiba di rumah Anda.</p>
+                <button class="btn-selesai" onclick="selesaiBayar()">Konfirmasi Pesanan COD</button>
+            `;
+        }
+
+        // Fungsi pop-up modal sukses yang elegan menggantikan alert() bawaan browser
+        function selesaiBayar() {
+            const modalHTML = `
+                <div id="successModal" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:9999;">
+                    <div style="background:#fff; padding:35px 40px; border-radius:12px; text-align:center; max-width:400px; width:90%; box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+                        <div style="font-size:45px; color:#22c55e; margin-bottom:15px;">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h3 style="font-size:18px; font-weight:700; color:#062C5E; margin-bottom:10px;">Pembayaran Berhasil!</h3>
+                        <p style="font-size:13px; color:#555; margin-bottom:25px; line-height:1.5;">Terima kasih, transaksi Anda telah dikonfirmasi dan pesanan sedang disiapkan.</p>
+                        <button onclick="pindahKePesanan()" style="background-color:#062C5E; color:#fff; border:none; border-radius:8px; padding:10px 24px; font-size:14px; font-weight:600; cursor:pointer; width:100%;">Lihat Pesanan Saya</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function pindahKePesanan() {
+    // 1. Ambil data keranjang yang sedang dibeli
+    let cart = JSON.parse(localStorage.getItem('frozzy_cart')) || [];
+    let activeItems = cart.filter(item => item.checked);
+
+    if (activeItems.length > 0) {
+        // 2. Ambil riwayat pesanan yang sudah ada sebelumnya (jika ada)
+        let existingOrders = localStorage.getItem('frozzy_user_orders') || '';
+        
+        // Buat format tanggal hari ini
+        const today = new Date();
+        const tglFormat = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
+
+        let newRowsHTML = '';
+        
+        // 3. Buat baris HTML baru untuk setiap produk yang dibeli
+        activeItems.forEach((item, index) => {
+            const newRowId = Date.now() + index;
+            newRowsHTML += `
+                <tr class="order-row" data-status="dikemas" id="row-${newRowId}">
+                    <td class="row-number"></td>
+                    <td><img src="${item.gambar}" alt="${item.nama}" class="order-img"></td>
+                    <td class="product-name-cell">${item.nama}</td>
+                    <td>&times; ${item.qty}</td>
+                    <td>${tglFormat}</td>
+                    <td>Rp ${(item.harga * item.qty).toLocaleString('id-ID')}</td>
+                    <td class="status-text">Sedang Dikemas</td>
+                    <td class="action-cell"><button class="btn-cancel" onclick="bukaModal(${newRowId})">Batalkan Pesanan</button></td>
+                </tr>
+            `;
+        });
+
+        // 4. Gabungkan pesanan baru ke atas daftar pesanan lama
+        localStorage.setItem('frozzy_user_orders', newRowsHTML + existingOrders);
+        
+        // 5. Hapus item yang sudah dibeli dari keranjang
+        let sisaCart = cart.filter(item => !item.checked);
+        localStorage.setItem('frozzy_cart', JSON.stringify(sisaCart));
+    }
+
+    // 6. Pindah ke halaman pesanan
+    window.location.href = 'pesanan.html';
+}
+
+        // Update badge keranjang di navbar
+        function updateBadge() {
+            let cart = JSON.parse(localStorage.getItem('frozzy_cart')) || [];
+            let total = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            if (badge) {
+                badge.innerText = total;
+                badge.style.display = total > 0 ? 'flex' : 'none';
+            }
+        }
+        window.addEventListener('DOMContentLoaded', updateBadge);
+        function bukaModalLogout(e) {
+            e.preventDefault();
+            document.getElementById('logoutModal').classList.add('show');
+        }
+
+        function tutupModalLogout() {
+            document.getElementById('logoutModal').classList.remove('show');
+        }
+
+        function eksekusiLogout() {
+            tutupModalLogout();
+            const toast = document.getElementById('toastLogout');
+            toast.innerText = 'Berhasil keluar dari akun';
+            toast.classList.add('show');
+            setTimeout(() => {
+                window.location.href = 'beranda1.html';
+            }, 1200);
+        }
+    </script>
+</body>
+</html>

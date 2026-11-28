@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Regis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #062C5E;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            color: #062C5E;
+            display: flex;
+            padding: 36px 60px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .main-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 ;
+        }
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 0 260px;
+        }
+
+        .brand-logo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-title {
+            font-size: 30px;
+            font-weight: 700;
+            color: #062C5E;
+            margin-bottom: 10px;
+        }
+
+        .brand-subtitle {
+            font-size: 20px;
+            font-weight: 600;
+            color: #062C5E;
+        }
+
+        .regis-card {
+            margin-top: 45px;
+            min-width: 525px;
+            height: 725px;
+            background-color: #E6F2FF;
+            border-radius: 10px;
+            padding: 60px 70px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            margin-bottom: 45px;
+            margin-right: 0;
+        }
+        .regis-header {
+            margin-bottom: 68px;
+        }
+        .regis-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #062C5E;
+        }
+        .regis-header p {
+            font-size: 13px;
+            color: #062C5E;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+        .form-group {
+            margin-bottom: 30px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #062C5E;
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #cfe1e8;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #062C5E;
+            background-color: #ffffff;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .form-group input:focus {
+            border-color: #199FD4;
+        }
+
+        .form-control::placeholder {
+            color: #A0AEC0;
+        }
+
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper input {
+            padding-right: 40px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            color: #9aaab0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .terms-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+            margin-bottom: 22px;
+        }
+        .terms-group input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+            accent-color: #062C5E;
+        }
+        .terms-group label {
+            font-size: 12px;
+            color: #4A5568;
+            cursor: pointer;
+        }
+        .terms-group a {
+            color: #FACC15;
+            font-weight: 700;
+            text-decoration: underline;
+            margin-left: 4px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            height: 45px;
+            background-color: #DA1D20; 
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 24px;
+            transition: transform 0.2s ease;
+        }
+        .btn-submit:hover {
+            background-color: #b31d20;
+            transform: translateY(-2px);
+        }
+
+        .login-redirect {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .login-redirect a {
+            color: #FFC300;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+    </header>
+   <div class="main-container">
+        <div class="brand-section">
+            <img src="logo.png" alt="Frozzy Logo" class="brand-logo">
+            <h1 class="brand-title">Frozzy</h1>
+            <p class="brand-subtitle">Freshly Frozen, Ready to Serve</p>
+        </div>
+        <div class="regis-card">
+            <div class="regis-header">
+                <h2>Welcome to Frozzy!</h2>
+                <p>Buat akun baru</p>
+            </div>
+            <form id="regisForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" class="form-control" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="Masukkan email Anda (@gmail.com)" required>
+                    <!-- Teks error untuk Email -->
+                    <small id="emailError" style="color: #DA1D20; font-size: 11px; font-weight: 600; display: none; margin-top: 4px;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Minimal 6 karakter" required>
+                        <i class="fa-regular fa-eye toggle-password" id="togglePassword"></i>
+                    </div>
+                    <!-- Teks error untuk Password -->
+                    <small id="passwordError" style="color: #DA1D20; font-size: 11px; font-weight: 600; display: none; margin-top: 4px;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Konfirmasi Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" placeholder="Ulangi password Anda" required>
+                        <i class="fa-regular fa-eye toggle-password" id="toggleConfirmPassword"></i>
+                    </div>
+                    <!-- Teks error untuk Konfirmasi Password -->
+                    <small id="confirmPasswordError" style="color: #DA1D20; font-size: 11px; font-weight: 600; display: none; margin-top: 4px;"></small>
+                </div>
+
+                <div class="terms-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Saya setuju dengan <a href="#">Syarat &amp; Ketentuan</a></label>
+                </div>
+
+                <button type="submit" class="btn-submit">Daftar</button>
+            </form>
+
+            <div class="login-redirect">
+                Sudah punya akun? <a href="login.html">Login di sini</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Show/Hide Password Utama
+        const togglePassword = document.querySelector('#togglePassword');
+        const password = document.querySelector('#password');
+        togglePassword.addEventListener('click', function () {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // Toggle Show/Hide Konfirmasi Password
+        const toggleConfirmPassword = document.querySelector('#toggleConfirmPassword');
+        const confirmPassword = document.querySelector('#confirmPassword');
+        toggleConfirmPassword.addEventListener('click', function () {
+            const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPassword.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // --- SISTEM VALIDASI & PENYIMPANAN AKUN (LOCALSTORAGE) ---
+        function handleRegister(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById('nama').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const pass = document.getElementById('password').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            // Ambil elemen error
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+
+            // Reset pesan error agar disembunyikan setiap kali tombol daftar diklik
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+            confirmPasswordError.style.display = 'none';
+
+            let isValid = true;
+
+            // 1. Validasi Domain Email Harus @gmail.com
+            if (!email.endsWith('@gmail.com')) {
+                emailError.innerText = 'Format email salah! Harus menggunakan domain @gmail.com';
+                emailError.style.display = 'block';
+                isValid = false;
+            }
+
+            // 2. Validasi Panjang Password Minimal 6 Karakter
+            if (pass.length < 6) {
+                passwordError.innerText = 'Password terlalu pendek! Minimal harus 6 karakter.';
+                passwordError.style.display = 'block';
+                isValid = false;
+            }
+
+            // 3. Validasi Kesesuaian Konfirmasi Password
+            if (pass !== confirmPass) {
+                confirmPasswordError.innerText = 'Password dan Konfirmasi Password tidak sama!';
+                confirmPasswordError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Jika ada yang tidak valid, proses berhenti di sini
+            if (!isValid) return;
+
+            // 4. Simpan Data Akun ke localStorage
+            let users = JSON.parse(localStorage.getItem('frozzy_users')) || [];
+
+            // Cek apakah email sudah terdaftar sebelumnya
+            const emailExists = users.some(user => user.email === email);
+            if (emailExists) {
+                emailError.innerText = 'Email ini sudah terdaftar! Silakan langsung login.';
+                emailError.style.display = 'block';
+                return;
+            }
+
+            // Masukkan akun baru ke array
+            users.push({ nama: nama, email: email, password: pass });
+            localStorage.setItem('frozzy_users', JSON.stringify(users));
+
+            // Pemberitahuan sukses lalu arahkan ke login
+            alert('Registrasi Berhasil! Silakan login menggunakan akun Anda.');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

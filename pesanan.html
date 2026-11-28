@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Daftar Pesanan Saya</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #062C5E;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            color: #062C5E;
+            display: flex;
+            padding: 12px 62px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            align-items: center;
+            gap: 12px;
+            display: flex;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #062C5E;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #062C5E;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #062C5E;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #199FD4;
+            font-weight: 600;
+        }
+
+        .nav-icon-link {
+            text-decoration: none;
+            font-size: 14px;
+            align-items: center;
+            color: #062C5E;
+            justify-content: center;
+            display: flex;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .nav-icon-link:hover {
+            color: #199FD4;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: #DA1D20;
+            color: white;
+            font-size: 8px;
+            font-weight: 500;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dropdown-user {
+            position: relative;
+            list-style: none;
+        }
+
+        .dropdown-user::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: transparent;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            border-radius: 0;
+            list-style: none;
+            padding: 11px 0;
+            min-width: 187px;
+            height: 128px;
+            display: none;
+        }
+
+        .dropdown-user:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            font-size: 13px;
+            color: #7C95B5;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #C0D7F2;
+            color: #5A779D;
+        }
+
+        .orders-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 40px auto 60px;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #062C5E;
+            margin-bottom: 40px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: #446B9F;
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            padding: 7px 30px;
+            font-size: 13px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background-color: #143F78;
+        }
+
+        .tab-btn.active {
+            background-color: #143F78;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 14px;
+            background-color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .orders-table th {
+            background-color: transparent;
+            color: #062C5E;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 12px 16px;
+            text-align: center;
+            border: none;
+            border-bottom: 2px solid #CBD5E1;
+        }
+
+        .orders-table tr.order-row {
+            background-color: #eef6ff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .orders-table tr.order-row:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 44, 94, 0.08);
+        }
+
+        .orders-table td {
+            font-size: 14px;
+            color: #334155;
+            padding: 16px;
+            text-align: center;
+            border: none;
+            vertical-align: middle;
+        }
+
+        .orders-table tr.order-row td:first-child {
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+        }
+
+        .orders-table tr.order-row td:last-child {
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        .order-img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #ffffff;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .product-name-cell {
+            text-align: left !important;
+            font-weight: 600;
+            color: #000000;
+            font-size: 15px;
+        }
+
+        .btn-cancel {
+            background-color: #DA1D20;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 7px 15px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-cancel:hover {
+            background-color: #ba1b1e;
+        }
+
+        .btn-cancel.disabled {
+            background-color: #828282;
+            cursor: not-allowed;
+        }
+
+        .btn-cancel.disabled:hover {
+            background-color: #828282;
+        }
+
+        .empty-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px 80px;
+            text-align: center;
+        }
+
+        .empty-state p {
+            margin-top: 16px;
+            font-size: 12px;
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .pagination-box {
+            display: inline-flex;
+            border: 1.5px solid #A8A8A8;
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .page-btn-num {
+            width: 30px;
+            height: 28px;
+            border: none;
+            border-right: 1px solid #A8A8A8;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn {
+            width: 30px;
+            height: 28px;
+            border: none;
+            border-right: 1.5px solid #A8A8A8;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .page-btn:last-child {
+            border-right: none;
+        }
+
+        .page-btn:hover {
+            background-color: #dadada;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: #ffffff;
+            padding: 36px 45px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            max-width: 440px;
+            width: 90%;
+        }
+
+        .modal-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 28px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .modal-btn {
+            width: 90px;
+            padding: 9px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+        }
+
+        .modal-btn.btn-no {
+            background-color: #193D6B;
+            color: #ffffff;
+        }
+
+        .modal-btn.btn-yes {
+            background-color: #DA1D20;
+            color: #ffffff;
+        }
+
+        .toast-notif {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #506e96;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 10000;
+        }
+
+        .toast-notif.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            background-color: #062C5E;
+            color: #ffffff;
+            padding: 30px 0 0 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            min-height: 200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            color: #ffffff;
+            margin-top: 12px;
+            line-height: 1.5;
+            max-width: 250px;
+        }
+
+        .footer-section h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 25px;
+        }
+
+        .footer-section ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ffffff;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            margin: 0;
+            text-align: center;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            border-top: 1px solid #000000;
+            font-size: 13px;
+            color: #ffffff;
+            background-color: #000000;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 20px;
+            }
+            .orders-table {
+                display: block;
+                overflow-x: auto;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="beranda.html" class="logo-container">
+            <img src="logo.png" alt="Frozzy Logo" class="logo-img">
+            <div class="logo-text">
+                <h1>Frozzy</h1>
+                <p>Freshly Frozen, Ready to Serve</p>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="beranda.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li>
+                <a href="keranjang.html" class="nav-icon-link" title="Keranjang">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+            </li>
+            <li class="dropdown-user">
+                <a href="#" class="nav-icon-link" title="Akun">
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="profil.html"><i class="fa-regular fa-user"></i> Profil Saya</a></li>
+                    <li><a href="pesanan.html" style="font-weight: 600;"><i class="fa-solid fa-box"></i> Pesanan Saya</a></li>
+                    <li><a href="#" onclick="bukaModalLogout(event)"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="orders-container">
+        <h2 class="page-title">Daftar Pesanan Saya</h2>
+
+        <div class="filter-tabs">
+            <button type="button" class="tab-btn active" onclick="filterPesanan('semua', this)">Semua</button>
+            <button type="button" class="tab-btn" onclick="filterPesanan('dikemas', this)">Dikemas</button>
+            <button type="button" class="tab-btn" onclick="filterPesanan('dikirim', this)">Dikirim</button>
+            <button type="button" class="tab-btn" onclick="filterPesanan('selesai', this)">Selesai</button>
+            <button type="button" class="tab-btn" onclick="filterPesanan('dibatalkan', this)">Dibatalkan</button>
+        </div>
+
+        <table class="orders-table" id="orders-table">
+            <thead>
+                <tr>
+                    <th style="width: 60px;">No.</th>
+                    <th style="width: 150px;">Gambar</th>
+                    <th>Nama Produk</th>
+                    <th style="width: 90px;">Jumlah</th>
+                    <th style="width: 130px;">Tanggal</th>
+                    <th style="width: 130px;">Total Harga</th>
+                    <th style="width: 150px;">Status</th>
+                    <th style="width: 180px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="orders-tbody">
+            </tbody>
+        </table>
+
+        <div class="empty-state" id="empty-state">
+            <svg width="150" height="150" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="80" cy="95" r="45" fill="#E6E6E6"/>
+                <circle cx="30" cy="52" r="6" fill="#F28C28"/>
+                <circle cx="62" cy="30" r="5" fill="#C4D4E6"/>
+                <circle cx="132" cy="70" r="3" fill="#F28C28"/>
+                <circle cx="38" cy="68" r="2.5" fill="#A0B8D4"/>
+                <rect x="48" y="45" width="64" height="82" rx="12" fill="#A68B73"/>
+                <rect x="54" y="51" width="52" height="70" rx="8" fill="#F7F5F2"/>
+                <rect x="65" y="40" width="30" height="12" rx="6" fill="#F28C28"/>
+                <circle cx="80" cy="38" r="4" fill="#F28C28"/>
+                <line x1="65" y1="70" x2="95" y2="70" stroke="#75A3D1" stroke-width="2" stroke-linecap="round"/>
+                <line x1="65" y1="82" x2="95" y2="82" stroke="#75A3D1" stroke-width="2" stroke-linecap="round"/>
+                <line x1="65" y1="94" x2="95" y2="94" stroke="#75A3D1" stroke-width="2" stroke-linecap="round"/>
+                <line x1="65" y1="106" x2="88" y2="106" stroke="#75A3D1" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <p>Belum ada pesanan</p>
+        </div>
+
+        <div class="pagination" id="pagination-container">
+            <div class="pagination-box" id="pagination-box">
+                <button type="button" class="page-btn" onclick="ubahHalaman(halamanAktif - 1)"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="page-btn-num" id="page-num-display">1</button>
+                <button type="button" class="page-btn" onclick="ubahHalaman(halamanAktif + 1)"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <p class="modal-text">Apakah Anda yakin ingin membatalkan pesanan?</p>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn btn-no" onclick="tutupModal()">Tidak</button>
+                <button type="button" class="modal-btn btn-yes" onclick="konfirmasiBatalkan()">Ya</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-box" style="padding: 35px 40px; max-width: 420px;">
+            <p class="modal-text" style="color: #062C5E; margin-bottom: 30px;">Apakah Anda yakin ingin keluar dari akun?</p>
+            <div class="modal-actions" style="gap: 15px;">
+                <button type="button" class="modal-btn" style="background-color: #062C5E; color: #fff; width: auto; padding: 10px 28px;" onclick="tutupModalLogout()">Batal</button>
+                <button type="button" class="modal-btn btn-yes" style="width: auto; padding: 10px 28px;" onclick="eksekusiLogout()">Keluar</button>
+            </div>
+        </div>
+    </div>
+    <div class="toast-notif" id="toastLogout">Notifikasi</div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <img src="logo2.png" alt="Frozzy Logo" class="logo-img">
+                </div>
+                <p>Penyedia makanan beku higienis, praktis, &amp; premium</p>
+            </div>
+            <div class="footer-section">
+                <h4>Jelajah</h4>
+                <ul>
+                    <li><a href="beranda.html">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Hubungi Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fa-solid fa-envelope"></i> frozzy@frozen.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Jl. Bromo No. 27, Malang, Jawa Timur</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Ikuti Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-brands fa-instagram"></i> @frozzy.official.mlg</li>
+                    <li><i class="fa-brands fa-tiktok"></i> @frozzy.frozenfood.mlg</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0821-7101-7051</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Copyright &copy; 2026 Frozzy. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        let currentFilter = 'semua';
+        let selectedRowId = null;
+        let halamanAktif = 1;
+        const barisPerHalaman = 5;
+
+        function updateBadge() {
+            let cart = localStorage.getItem('frozzy_cart');
+            let items = cart ? JSON.parse(cart) : [];
+            let totalQty = items.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            if (badge) {
+                badge.innerText = totalQty;
+                badge.style.display = totalQty > 0 ? 'flex' : 'none';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateBadge();
+
+            let tbody = document.getElementById('orders-tbody');
+            let cartChecked = JSON.parse(localStorage.getItem('frozzy_cart')) || [];
+            let activeItems = cartChecked.filter(item => item.checked);
+
+            if (activeItems.length > 0 && !localStorage.getItem('frozzy_order_processed')) {
+                const today = new Date();
+                const tglFormat = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
+                
+                let existingOrders = localStorage.getItem('frozzy_user_orders') || '';
+                let newRowsHTML = '';
+
+                activeItems.forEach((item, index) => {
+                    const newRowId = Date.now() + index;
+                    newRowsHTML += `
+                        <tr class="order-row" data-status="dikemas" id="row-${newRowId}">
+                            <td class="row-number"></td>
+                            <td><img src="${item.gambar}" alt="${item.nama}" class="order-img"></td>
+                            <td class="product-name-cell">${item.nama}</td>
+                            <td>&times; ${item.qty}</td>
+                            <td>${tglFormat}</td>
+                            <td>Rp ${(item.harga * item.qty).toLocaleString('id-ID')}</td>
+                            <td class="status-text">Sedang Dikemas</td>
+                            <td class="action-cell"><button type="button" class="btn-cancel" onclick="bukaModal(${newRowId})">Batalkan Pesanan</button></td>
+                        </tr>
+                    `;
+                });
+
+                localStorage.setItem('frozzy_user_orders', newRowsHTML + existingOrders);
+                localStorage.setItem('frozzy_order_processed', 'true');
+            }
+
+            const savedOrdersHTML = localStorage.getItem('frozzy_user_orders');
+            if (savedOrdersHTML) {
+                tbody.innerHTML = savedOrdersHTML;
+            } else {
+                tbody.innerHTML = '';
+            }
+
+            filterPesanan('semua', document.querySelector('.tab-btn'));
+        });
+
+        function saveOrdersToStorage() {
+            const tbodyContent = document.getElementById('orders-tbody').innerHTML;
+            localStorage.setItem('frozzy_user_orders', tbodyContent);
+        }
+
+        function filterPesanan(status, clickedBtn) {
+            currentFilter = status;
+            halamanAktif = 1;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            const rows = document.querySelectorAll('.order-row');
+            
+            rows.forEach(row => {
+                const rowStatus = (row.getAttribute('data-status') || '').trim().toLowerCase();
+                if (status === 'semua' || rowStatus === status.toLowerCase()) {
+                    row.classList.add('MatchFilter');
+                } else {
+                    row.classList.remove('MatchFilter');
+                }
+            });
+
+            tampilkanHalamanAktif();
+        }
+
+        function tampilkanHalamanAktif() {
+            const matchedRows = Array.from(document.querySelectorAll('.order-row.MatchFilter'));
+            const totalData = matchedRows.length;
+            const totalHalaman = Math.ceil(totalData / barisPerHalaman) || 1;
+
+            if (halamanAktif > totalHalaman) halamanAktif = totalHalaman;
+            if (halamanAktif < 1) halamanAktif = 1;
+
+            let visibleNomor = 1;
+            const rows = document.querySelectorAll('.order-row');
+            rows.forEach(r => r.style.display = 'none');
+
+            matchedRows.forEach((row, index) => {
+                const mulai = (halamanAktif - 1) * barisPerHalaman;
+                const selesai = halamanAktif * barisPerHalaman;
+
+                if (index >= mulai && index < selesai) {
+                    row.style.display = 'table-row';
+                    row.querySelector('.row-number').innerText = visibleNomor++;
+                }
+            });
+
+            const pageNumDisplay = document.getElementById('page-num-display');
+            if (pageNumDisplay) {
+                pageNumDisplay.innerText = halamanAktif;
+            }
+
+            const table = document.getElementById('orders-table');
+            const emptyState = document.getElementById('empty-state');
+            const pagination = document.getElementById('pagination-container');
+
+            if (totalData === 0) {
+                table.style.display = 'none';
+                pagination.style.display = 'none';
+                emptyState.style.display = 'flex';
+            } else {
+                table.style.display = 'table';
+                pagination.style.display = 'flex';
+                emptyState.style.display = 'none';
+            }
+        }
+
+        function ubahHalaman(targetHalaman) {
+            const matchedRows = Array.from(document.querySelectorAll('.order-row.MatchFilter'));
+            const totalHalaman = Math.ceil(matchedRows.length / barisPerHalaman) || 1;
+
+            if (targetHalaman < 1 || targetHalaman > totalHalaman) return;
+            halamanAktif = targetHalaman;
+            tampilkanHalamanAktif();
+        }
+
+        function bukaModal(rowId) {
+            selectedRowId = rowId;
+            document.getElementById('confirmModal').classList.add('show');
+        }
+
+        function tutupModal() {
+            selectedRowId = null;
+            document.getElementById('confirmModal').classList.remove('show');
+        }
+
+        function konfirmasiBatalkan() {
+            if (selectedRowId !== null) {
+                const row = document.getElementById('row-' + selectedRowId);
+                if (row) {
+                    row.setAttribute('data-status', 'dibatalkan');
+                    const statusText = row.querySelector('.status-text');
+                    const actionCell = row.querySelector('.action-cell');
+                    
+                    if (statusText) statusText.innerText = 'Dibatalkan';
+                    if (actionCell) actionCell.innerHTML = '<button type="button" class="btn-cancel disabled" disabled>Dibatalkan</button>';
+                    
+                    saveOrdersToStorage();
+                }
+            }
+            tutupModal();
+
+            const activeBtn = document.querySelector('.tab-btn.active');
+            filterPesanan(currentFilter, activeBtn);
+        }
+
+        function bukaModalLogout(e) {
+            e.preventDefault();
+            document.getElementById('logoutModal').classList.add('show');
+        }
+
+        function tutupModalLogout() {
+            document.getElementById('logoutModal').classList.remove('show');
+        }
+
+        function eksekusiLogout() {
+            tutupModalLogout();
+            const toast = document.getElementById('toastLogout');
+            if (toast) {
+                toast.innerText = 'Berhasil keluar dari akun';
+                toast.classList.add('show');
+                setTimeout(() => {
+                    window.location.href = 'beranda1.html';
+                }, 1200);
+            }
+        }
+    </script>
+</body>
+</html>

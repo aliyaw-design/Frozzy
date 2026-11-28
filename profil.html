@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Profil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #062C5E;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            color: #062C5E;
+            display: flex;
+            padding: 12px 62px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-container {
+            align-items: center;
+            gap: 12px;
+            display: flex;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #062C5E;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #062C5E;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color:#062C5E;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #199FD4;
+            font-weight: 600;
+        }
+
+        .nav-icon-link {
+            text-decoration: none;
+            font-size: 14px;
+            align-items: center;
+            color:#062C5E;
+            justify-content: center;
+            display: flex;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+        .nav-icon-link:hover {
+            color: #199FD4;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: #DA1D20;
+            color: white;
+            font-size: 8px;
+            font-weight: 500;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dropdown-user {
+            position: relative;
+            list-style: none;
+        }
+        .dropdown-user::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: transparent;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 130%;
+            right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            border-radius: 0;
+            list-style: none;
+            padding: 11px 0;
+            min-width: 187px;
+            height: 128px;
+            display: none;
+        }
+        .dropdown-user:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            font-size: 13px;
+            color: #7C95B5;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        .dropdown-menu li a:hover {
+            background-color: #C0D7F2;
+            color: #5A779D;
+        }
+        .profile-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 30px auto 60px;
+            padding: 0 24px;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .profile-card-box {
+            background-color: #E6F2FF;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: 845px;
+            width: 650px;
+            min-height: 640px;
+            padding: 28px 70px;
+            margin-top: 20px;
+        }
+        .profile-avatar-wrapper {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        .avatar-circle {
+            width: 110px;
+            height: 110px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #A4A4A4;
+        }
+        .change-photo-text {
+            font-size: 12px;
+            font-weight: 500;
+            color: #738AA7;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: color 0.2s ease;
+        }
+        .change-photo-text:hover {
+            color: #526479;
+            text-decoration: none;
+        }
+        .form-group {
+            margin-bottom: 28px;
+        }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #062C5E;
+            margin-bottom: 10px;
+        }
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .form-input {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid #cfe1e8;
+            border-radius: 12px;
+            padding: 12px 42px 12px 16px;
+            font-size: 13px;
+            color: #000000;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .form-input:focus {
+            border-color: #199FD4;
+        }
+        .form-input::placeholder {
+            color: #94A3B8;
+        }
+        .input-with-icon i {
+            position: absolute;
+            right: 16px;
+            color: #000000;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .btn-save {
+            background-color: #062C5E;
+            border: none;
+            color: #ffffff;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 22px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 15px;
+        }
+        .btn-save:hover {
+            background-color: #041e41;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #506e96;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 10000;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 9999;
+        }
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-box {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 35px 40px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .modal-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: #062C5E;
+            margin-bottom: 30px;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .btn-modal-batal {
+            background-color: #062C5E;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-modal-keluar {
+            background-color: #DA1D20;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #062C5E;
+            color: #ffffff;
+            padding: 30px 0 0 0;
+            margin-top: auto;
+        }
+        .footer-content {
+            max-width: 1200px;
+            min-height: 200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            color: #ffffff;
+            margin-top: 12px;
+            line-height: 1.5;
+            max-width: 250px;
+        }
+
+        .footer-section h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+        .footer-section ul { 
+            list-style: none;
+        }
+        .footer-section ul li {
+            margin-bottom: 25px;
+        }
+        .footer-section ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .footer-section ul li a:hover {
+            color: #ffffff;
+        }
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            margin: 0;
+            text-align: center;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            border-top: 1px solid #000000;
+            font-size: 13px;
+            color: #ffffff;
+            background-color: #000000;
+        }
+
+        @media (max-width: 768px) {
+            .profile-card-box {
+                padding: 24px 20px;
+            }
+            .navbar {
+                padding: 10px 20px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <a href="beranda.html" class="logo-container">
+            <img src="logo.png" alt="Frozzy Logo" class="logo-img">
+            <div class="logo-text">
+                <h1>Frozzy</h1>
+                <p>Freshly Frozen, Ready to Serve</p>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="beranda.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li>
+                <a href="keranjang.html" class="nav-icon-link" title="Keranjang">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+            </li>
+            <li class="dropdown-user">
+                <a href="#" class="nav-icon-link" title="Akun">
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="profil.html" style="font-weight: 600;"><i class="fa-regular fa-user"></i> Profil Saya</a></li>
+                    <li><a href="pesanan.html"><i class="fa-solid fa-box"></i> Pesanan Saya</a></li>
+                    <li><a href="#" onclick="bukaModalLogout(event)"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="profile-container">
+        <div class="profile-card-box">
+            <div class="profile-avatar-wrapper">
+                <div class="avatar-circle" id="avatarContainer" style="overflow: hidden;">
+                    <img id="profile-img" src="" alt="Foto Profil" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    <i class="fa-regular fa-user" id="default-avatar-icon"></i>
+                </div>
+                <label for="file-input" class="change-photo-text" style="cursor: pointer;">Ubah Foto Profil</label>
+                <input type="file" id="file-input" accept="image/*" style="display: none;">
+            </div>
+            <form id="profileForm" onsubmit="simpanProfil(event)">
+                <div class="form-group">
+                    <label class="form-label">Nama Lengkap</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="inputNama" class="form-input" value="sallyaliya" required>
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <div class="input-with-icon">
+                        <input type="email" id="inputEmail" class="form-input" value="loppypoi@gmail.com" required>
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">No. Handphone</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="inputHp" class="form-input" value="+62 82112579993" required>
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-save">Simpan Perubahan</button>
+            </form>
+        </div>
+    </main>
+
+    <div class="toast" id="toast-notification">Perubahan disimpan</div>
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-box">
+            <p class="modal-text">Apakah Anda yakin ingin keluar dari akun?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-batal" onclick="tutupModalLogout()">Batal</button>
+                <button type="button" class="btn-modal-keluar" onclick="eksekusiLogout()">Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <img src="logo2.png" alt="Logo Frozzy" class="logo-img">
+                    <div class="logo-text">
+                        <h1 style="color: #ffffff;">Frozzy</h1>
+                    </div>
+                </div>
+                <p>Penyedia makanan beku higienis, praktis, &amp; premium</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Jelajah</h4>
+                <ul>
+                    <li><a href="beranda.html">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Hubungi Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fa-solid fa-envelope"></i> frozzy@frozen.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Jl. Bromo No. 27, Malang, Jawa Timur</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Ikuti Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-brands fa-instagram"></i> @frozzy.official.mlg</li>
+                    <li><i class="fa-brands fa-tiktok"></i> @frozzy.frozenfood.mlg</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0821-7101-7051</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            Copyright &copy; 2026 Frozzy. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+    // 0. Sinkronisasi Cart Badge Otomatis
+    function updateBadge() {
+        let cart = localStorage.getItem('frozzy_cart');
+        let items = cart ? JSON.parse(cart) : [];
+        let totalQty = items.reduce((sum, item) => sum + item.qty, 0);
+        const badge = document.getElementById('cart-badge');
+        if (badge) {
+            badge.innerText = totalQty;
+            badge.style.display = totalQty > 0 ? 'flex' : 'none';
+        }
+    }
+
+    // 1. Saat halaman dimuat, ambil data profil & foto profil dari localStorage
+    window.addEventListener('DOMContentLoaded', () => {
+        updateBadge();
+
+        const savedNama = localStorage.getItem('user_nama');
+        const savedEmail = localStorage.getItem('user_email');
+        const savedHp = localStorage.getItem('user_hp');
+        const savedFoto = localStorage.getItem('frozzy_user_foto');
+
+        if (savedNama) document.getElementById('inputNama').value = savedNama;
+        if (savedEmail) document.getElementById('inputEmail').value = savedEmail;
+        if (savedHp) document.getElementById('inputHp').value = savedHp;
+
+        // Muat foto profil jika sudah pernah diubah
+        if (savedFoto) {
+            const profileImg = document.getElementById('profile-img');
+            const defaultIcon = document.getElementById('default-avatar-icon');
+            if (profileImg && defaultIcon) {
+                profileImg.src = savedFoto;
+                profileImg.style.display = 'block';
+                defaultIcon.style.display = 'none';
+            }
+        }
+    });
+
+    // 2. Logika Pilih File Foto dari Galeri/Komputer
+    const fileInput = document.getElementById('file-input');
+    if (fileInput) {
+        fileInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageUrl = e.target.result;
+                    
+                    const profileImg = document.getElementById('profile-img');
+                    const defaultIcon = document.getElementById('default-avatar-icon');
+                    
+                    if (profileImg && defaultIcon) {
+                        profileImg.src = imageUrl;
+                        profileImg.style.display = 'block';
+                        defaultIcon.style.display = 'none';
+                    }
+                    
+                    // Simpan foto ke localStorage agar tidak hilang saat direfresh
+                    localStorage.setItem('frozzy_user_foto', imageUrl);
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+
+    // 3. Fungsi saat tombol "Simpan Perubahan" diklik
+    function simpanProfil(event) {
+        event.preventDefault();
+
+        const namaBaru = document.getElementById('inputNama').value;
+        const emailBaru = document.getElementById('inputEmail').value;
+        const hpBaru = document.getElementById('inputHp').value;
+
+        localStorage.setItem('user_nama', namaBaru);
+        localStorage.setItem('user_email', emailBaru);
+        localStorage.setItem('user_hp', hpBaru);
+
+        const toast = document.getElementById('toast-notification');
+        if (toast) {
+            toast.innerText = 'Perubahan disimpan';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2700);
+        }
+    }
+
+    // 4. Logika Pop-up Modal Keluar (Logout)
+    function bukaModalLogout(event) {
+        event.preventDefault();
+        document.getElementById('logoutModal').classList.add('show');
+    }
+
+    function tutupModalLogout() {
+        document.getElementById('logoutModal').classList.remove('show');
+    }
+
+    function eksekusiLogout() {
+        tutupModalLogout();
+        const toast = document.getElementById('toast-notification');
+        if (toast) {
+            toast.innerText = 'Berhasil keluar dari akun';
+            toast.classList.add('show');
+            setTimeout(() => {
+                window.location.href = 'beranda1.html';
+            }, 1200);
+        }
+    }
+</script>
+</body>
+</html>

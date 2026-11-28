@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Katalog</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #062C5E;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            color: #062C5E;
+            display: flex;
+            padding: 12px 62px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-container {
+            align-items: center;
+            gap: 12px;
+            display: flex;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #062C5E;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #062C5E;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #062C5E;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #199FD4;
+            font-weight: 600;
+        }
+
+        /* TOMBOL DAFTAR KECIL DI KANAN NAVBAR (UNTUK GUEST) */
+        .btn-nav-daftar {
+            background-color: #446B9F;
+            color: #ffffff !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-nav-daftar:hover {
+            background-color: #334f74;
+        }
+
+        .catalog-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 40px auto 60px;
+            padding: 0 24px;
+            flex: 1;
+        }
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #062C5E;
+            margin-bottom: 25px;
+        }
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 620px;
+        }
+        .search-box input {
+            width: 100%;
+            background-color: #DAE7F6;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 44px 10px 22px;
+            font-size: 13px;
+            color: #000000;
+            outline: none;
+        }
+        .search-box input::placeholder {
+            color: #787878;
+        }
+        .search-box i {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #787878;
+            font-size: 13px;
+        }
+        .sort-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #062C5E;
+        }
+        .sort-box select {
+            padding: 6px 2px;
+            border: 2px solid #062C5E;
+            border-radius: 100px;
+            background-color: #ffffff;
+            color: #062C5E;
+            font-size: 13px;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .catalog-layout {
+            display: flex;
+            align-items: stretch;
+            gap: 60px;
+        }
+        .category-sidebar {
+            width: 260px;
+            height: fit-content;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 23px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+        .category-sidebar h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000000;
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1.5px solid #BBBBBB;
+        }
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 17px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #000000;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .category-item:hover,
+        .category-item.active {
+            color: #199FD4;
+            font-weight: 600;
+        }
+
+        .category-item i {
+            color: #FFC300;
+            font-size: 12px;
+            transition: color 0.2s ease;
+        }
+        .category-item:hover i,
+        .category-item.active i {
+            color: #199FD4;
+            font-weight: 600;
+        }
+
+        .product-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .product-card {
+            background-color: #E6F2FF;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+        .product-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .product-img {
+            width: 100%;
+            max-width: 185px;
+            height: 124px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #ffffff;
+            margin-bottom: 11px;
+        }
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 8px;
+        }
+        .product-price {
+            font-size: 13px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 30px;
+        }
+        .btn-add-cart {
+            margin-top: auto;
+            width: 185px;
+            background-color: #DA1D20;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .btn-add-cart:hover {
+            background-color: #ba1b1e;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: auto;
+            padding-top: 30px;
+        }
+        .pagination-box {
+            display: inline-flex;
+            border: 1.5px solid #A8A8A8;
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+        .page-btn-num {
+            width: 30px;
+            height: 28px;
+            border: none;
+            border-right: 1px solid #A8A8A8;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .page-btn {
+            width: 30px;
+            height: 28px;
+            border: none;
+            border-right: 1.5px solid #A8A8A8;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+        .page-btn:last-child {
+            border-right: none;
+        }
+        .page-btn:hover {
+            background-color: #dadada;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #506e96;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 9999;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            background-color: #062C5E;
+            color: #ffffff;
+            padding: 30px 0 0 0;
+            margin-top: auto;
+        }
+        .footer-content {
+            max-width: 1200px;
+            min-height: 200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .footer-brand p {
+            font-size: 13px;
+            color: #ffffff;
+            margin-top: 12px;
+            line-height: 1.5;
+            max-width: 250px;
+        }
+
+        .footer-section h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+        .footer-section ul { 
+            list-style: none;
+        }
+        .footer-section ul li {
+            margin-bottom: 25px;
+        }
+        .footer-section ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .footer-section ul li a:hover {
+            color: #ffffff;
+        }
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            margin: 0;
+            text-align: center;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            border-top: 1px solid #000000;
+            font-size: 13px;
+            color: #ffffff;
+            background-color: #000000;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 15px 20px; }
+            .catalog-container { padding: 0 16px; }
+            .catalog-layout { flex-direction: column; gap: 24px; }
+            .category-sidebar { width: 100%; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .product-card { padding: 12px; }
+            .product-img { max-width: 100%; height: 110px; }
+            .btn-add-cart { font-size: 14px; padding: 8px; }
+            .footer-content { grid-template-columns: 1fr; padding: 0 20px; gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="beranda1.html" class="logo-container">
+            <img src="logo.png" alt="Logo Frozzy" class="logo-img">
+            <div class="logo-text">
+                <h1>Frozzy</h1>
+                <p>Freshly Frozen, Ready to Serve</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="beranda1.html">Beranda</a></li>
+            <li><a href="katalog1.html" class="active">Katalog</a></li>
+            <li>
+                <a href="regis.html" class="btn-nav-daftar">Daftar</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="catalog-container">
+        <h2 class="page-title" id="catalog-heading">Semua Produk Frozen Food</h2>
+
+        <div class="filter-bar">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Cari Produk Frozzy">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="sort-box">
+                <span>Urutkan :</span>
+                <select id="sort-select">
+                    <option value="default">Terpopuler</option>
+                    <option value="low">Harga Terendah</option>
+                    <option value="high">Harga Tertinggi</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="catalog-layout">
+            <aside class="category-sidebar">
+                <h3>Kategori Produk</h3>
+                <ul class="category-list">
+                    <li class="category-item active" data-category="all">Semua Produk <i class="fa-solid fa-chevron-right"></i></li>
+                    <li class="category-item" data-category="daging">Olahan Daging &amp; Sapi <i class="fa-solid fa-chevron-right"></i></li>
+                    <li class="category-item" data-category="kentang">Kentang <i class="fa-solid fa-chevron-right"></i></li>
+                    <li class="category-item" data-category="ikan">Olahan Ikan <i class="fa-solid fa-chevron-right"></i></li>
+                    <li class="category-item" data-category="sayur-buah">Sayuran &amp; Buah <i class="fa-solid fa-chevron-right"></i></li>
+                    <li class="category-item" data-category="seafood">Seafood <i class="fa-solid fa-chevron-right"></i></li>
+                    <li class="category-item" data-category="camilan">Camilan &amp; Dimsum <i class="fa-solid fa-chevron-right"></i></li>
+                </ul>
+            </aside>
+
+            <div class="product-area">
+                <div class="product-grid" id="product-grid">
+                    
+                    <div class="product-card" data-category="camilan" data-price="25000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="kebab.png" alt="Kebab Mini 10 Pcs" class="product-img">
+                            <h4 class="product-name">Kebab Mini 10 Pcs</h4>
+                            <p class="product-price">Rp 25.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div> 
+
+                    <div class="product-card" data-category="daging" data-price="28000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="bakso.png" alt="Bakso Ayam 500g" class="product-img">
+                            <h4 class="product-name">Bakso Ayam 500g</h4>
+                            <p class="product-price">Rp 28.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="daging" data-price="35000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="karage.png" alt="Chicken Karage 500g" class="product-img">
+                            <h4 class="product-name">Chicken Karage 500g</h4>
+                            <p class="product-price">Rp 35.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="ikan" data-price="45000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="siomay.png" alt="Siomay Trisula 10 Pcs" class="product-img">
+                            <h4 class="product-name">Siomay Trisula 10 Pcs</h4>
+                            <p class="product-price">Rp 45.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="camilan" data-price="29000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="dimsum.png" alt="Dimsum Ayam 20 Pcs" class="product-img">
+                            <h4 class="product-name">Dimsum Ayam 20 Pcs</h4>
+                            <p class="product-price">Rp 29.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="kentang" data-price="27000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="kentang.png" alt="French Fries 1kg" class="product-img">
+                            <h4 class="product-name">French Fries 1kg</h4>
+                            <p class="product-price">Rp 27.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="daging" data-price="37000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="patties.png" alt="Beef Patties 500g/10 Pcs" class="product-img">
+                            <h4 class="product-name">Beef Patties 500g/10 Pcs</h4>
+                            <p class="product-price">Rp 37.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="daging" data-price="38000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="sosis.png" alt="Sosis Sapi 400g" class="product-img">
+                            <h4 class="product-name">Sosis Sapi 400g</h4>
+                            <p class="product-price">Rp 38.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="camilan" data-price="28000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="maryam.png" alt="Roti Maryam Premium 5 Pcs" class="product-img">
+                            <h4 class="product-name">Roti Maryam Premium 5 Pcs</h4>
+                            <p class="product-price">Rp 28.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="sayur-buah" data-price="24000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="strawberry.png" alt="Strawberry 500g" class="product-img">
+                            <h4 class="product-name">Strawberry 500g</h4>
+                            <p class="product-price">Rp 24.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="daging" data-price="35000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="nugget.png" alt="Chicken Nugget 300g" class="product-img">
+                            <h4 class="product-name">Chicken Nugget 300g</h4>
+                            <p class="product-price">Rp 35.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="daging" data-price="35000">
+                        <a href="detail1.html" class="product-link">
+                            <img src="sosis-ayam.png" alt="Sosis Ayam 400g" class="product-img">
+                            <h4 class="product-name">Sosis Ayam 400g</h4>
+                            <p class="product-price">Rp 35.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+                    <div class="product-card" data-category="ikan" data-price="40000">
+                        <a href="detail.html?produk=pempek" class="product-link">
+                            <img src="pempek.png" alt="Pempek 500g" class="product-img">
+                            <h4 class="product-name">Pempek 500g</h4>
+                            <p class="product-price">Rp 40.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="daging" data-price="35000">
+                        <a href="detail.html?produk=ayake" class="product-link">
+                            <img src="ayake.png" alt="Ayam Keju Crispy" class="product-img">
+                            <h4 class="product-name">Ayam Keju Crispy</h4>
+                            <p class="product-price">Rp 35.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="seafood" data-price="22000">
+                        <a href="detail.html?produk=crabs" class="product-link">
+                            <img src="crabs.png" alt="Crabstick 250g" class="product-img">
+                            <h4 class="product-name">Crabstick 250g</h4>
+                            <p class="product-price">Rp 22.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+                    <div class="product-card" data-category="camilan" data-price="30000">
+                            <a href="detail.html?produk=croffle" class="product-link">
+                                <img src="croffle.png" alt="Croffle 10 Pcs" class="product-img">
+                                <h4 class="product-name">Croffle 10 Pcs</h4>
+                                <p class="product-price">Rp 30.000</p>
+                            </a>
+                            <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+                    <div class="product-card" data-category="seafood" data-price="29500">
+                        <a href="detail.html?produk=ebi" class="product-link">
+                            <img src="ebi.png" alt="Ebi Furai 250g" class="product-img">
+                            <h4 class="product-name">Ebi Furai 250g</h4>
+                            <p class="product-price">Rp 29.500</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="sayur-buah" data-price="8000">
+                        <a href="detail.html?produk=enoki" class="product-link">
+                            <img src="enoki.png" alt="Jamur Enoki 100g" class="product-img">
+                            <h4 class="product-name">Jamur Enoki 100g</h4>
+                            <p class="product-price">Rp 8.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                    <div class="product-card" data-category="camilan" data-price="20000">
+                        <a href="detail.html?produk=paratha" class="product-link">
+                            <img src="parta.png" alt="Paratha 400g" class="product-img">
+                            <h4 class="product-name">Paratha 400g</h4>
+                            <p class="product-price">Rp 20.000</p>
+                        </a>
+                        <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+                    </div>
+
+                </div>
+
+                <div class="pagination" id="pagination-container">
+                    <div class="pagination-box" id="pagination-box">
+                        <button class="page-btn" id="prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="page-btn-num" id="current-page-num">1</button>
+                        <button class="page-btn" id="next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="toast" id="toast-notification">Silahkan daftar/login terlebih dahulu</div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <img src="logo2.png" alt="Logo Frozzy" class="logo-img">
+                    <div class="logo-text">
+                        <h1 style="color: #ffffff;">Frozzy</h1>
+                    </div>
+                </div>
+                <p>Penyedia makanan beku higienis, praktis, &amp; premium</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Jelajah</h4>
+                <ul>
+                    <li><a href="beranda1.html">Beranda</a></li>
+                    <li><a href="katalog1.html">Katalog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Hubungi Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fa-solid fa-envelope"></i> frozzy@frozen.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Jl. Bromo No. 27, Malang, Jawa Timur</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Ikuti Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-brands fa-instagram"></i> @frozzy.official.mlg</li>
+                    <li><i class="fa-brands fa-tiktok"></i> @frozzy.frozenfood.mlg</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0821-7101-7051</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            Copyright &copy; 2026 Frozzy. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi Notifikasi Toast untuk Tamu (Guest)
+        function tampilNotifLogin() {
+            const toast = document.getElementById('toast-notification');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2700);
+        }
+
+        const categoryItems = document.querySelectorAll('.category-item');
+        const productCards = Array.from(document.querySelectorAll('.product-card'));
+        const catalogHeading = document.getElementById('catalog-heading');
+        const searchInput = document.getElementById('search-input');
+        const sortSelect = document.getElementById('sort-select');
+        const productGrid = document.getElementById('product-grid');
+        
+        let currentCategory = 'all';
+        let currentKeyword = '';
+        let currentSort = 'default';
+        let currentPage = 1;
+        const itemsPerPage = 12; // Atur jumlah produk per halaman
+
+        function renderCatalog() {
+            // 1. Filter Kategori & Search
+            let filteredCards = productCards.filter(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const productName = card.querySelector('.product-name').innerText.toLowerCase();
+                
+                const matchCategory = (currentCategory === 'all' || cardCategory === currentCategory);
+                const matchSearch = productName.includes(currentKeyword);
+                
+                return matchCategory && matchSearch;
+            });
+
+            // 2. Sorting Harga
+            if (currentSort === 'low') {
+                filteredCards.sort((a, b) => parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price')));
+            } else if (currentSort === 'high') {
+                filteredCards.sort((a, b) => parseInt(b.getAttribute('data-price')) - parseInt(a.getAttribute('data-price')));
+            }
+
+            // Hitung total halaman maksimum
+            const maxPages = Math.ceil(filteredCards.length / itemsPerPage) || 1;
+            if (currentPage > maxPages) currentPage = maxPages;
+
+            // 3. Tampilkan produk sesuai halaman aktif
+            productCards.forEach(card => card.style.display = 'none');
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const cardsToShow = filteredCards.slice(startIndex, endIndex);
+
+            cardsToShow.forEach(card => {
+                card.style.display = 'flex';
+                productGrid.appendChild(card);
+            });
+
+            // 4. Update angka di kotak tengah (mirip seperti di halaman pesanan)
+            const pageNumBtn = document.getElementById('current-page-num');
+            if (pageNumBtn) {
+                pageNumBtn.innerText = currentPage;
+            }
+        }
+
+        // Tombol Panah Kiri (<)
+        const prevBtn = document.getElementById('prev-btn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderCatalog();
+                    window.scrollTo({ top: 250, behavior: 'smooth' });
+                }
+            });
+        }
+
+        // Tombol Panah Kanan (>)
+        const nextBtn = document.getElementById('next-btn');
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                let filteredCount = productCards.filter(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    const productName = card.querySelector('.product-name').innerText.toLowerCase();
+                    return (currentCategory === 'all' || cardCategory === currentCategory) && productName.includes(currentKeyword);
+                }).length;
+                
+                const maxPages = Math.ceil(filteredCount / itemsPerPage) || 1;
+
+                if (currentPage < maxPages) {
+                    currentPage++;
+                    renderCatalog();
+                    window.scrollTo({ top: 250, behavior: 'smooth' });
+                }
+            });
+        }
+
+        // Event Kategori
+        categoryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                categoryItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                currentCategory = item.getAttribute('data-category');
+                catalogHeading.innerText = item.innerText.replace('>', '').trim();
+                currentPage = 1;
+                renderCatalog();
+            });
+        });
+
+        // Event Search
+        searchInput.addEventListener('input', (e) => {
+            currentKeyword = e.target.value.toLowerCase();
+            currentPage = 1;
+            renderCatalog();
+        });
+
+        // Event Sort
+        sortSelect.addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            currentPage = 1;
+            renderCatalog();
+        });
+
+        // Jalankan saat pertama dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            updateBadge();
+            renderCatalog();
+        });
+    </script>
+</body>
+</html>

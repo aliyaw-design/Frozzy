@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Detail Produk</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #062C5E;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            color: #062C5E;
+            display: flex;
+            padding: 12px 62px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            align-items: center;
+            gap: 12px;
+            display: flex;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #062C5E;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #062C5E;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #062C5E;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #199FD4;
+            font-weight: 600;
+        }
+
+        .nav-icon-link {
+            text-decoration: none;
+            font-size: 14px;
+            align-items: center;
+            color: #062C5E;
+            justify-content: center;
+            display: flex;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+        .nav-icon-link:hover {
+            color: #199FD4;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: #DA1D20;
+            color: white;
+            font-size: 8px;
+            font-weight: 500;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dropdown-user {
+            position: relative;
+            list-style: none;
+        }
+        .dropdown-user::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: transparent;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            border-radius: 0;
+            list-style: none;
+            padding: 11px 0;
+            min-width: 187px;
+            height: 128px;
+            display: none;
+        }
+        .dropdown-user:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            font-size: 13px;
+            color: #7C95B5;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        .dropdown-menu li a:hover {
+            background-color: #C0D7F2;
+            color: #5A779D;
+        }
+        .detail-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 60px auto 60px;
+            padding: 0 24px;
+            flex: 1;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .detail-img-box {
+            width: 100%;
+            height: 380px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #f8f9fa;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .detail-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #062C5E;
+            margin-bottom: 12px;
+        }
+
+        .detail-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #062C5E;
+            margin-bottom: 40px;
+        }
+
+        .detail-desc {
+            font-size: 15px;
+            color: #333333;
+            line-height: 1.6;
+            margin-bottom: 50px;
+        }
+
+        .detail-komposisi-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #062C5E;
+            margin-bottom: 6px;
+        }
+
+        .detail-komposisi {
+            font-size: 15px;
+            color: #333333;
+            margin-bottom: 60px;
+            line-height: 1.5;
+        }
+
+        .action-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #A8A8A8;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .qty-btn {
+            width: 35px;
+            height: 37px;
+            background-color: #ffffff;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #000000;
+            transition: background-color 0.2s;
+        }
+
+        .qty-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .qty-input {
+            width: 35px;
+            height: 37px;
+            border: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #000000;
+            outline: none;
+        }
+
+        .btn-add-cart-detail {
+            background-color: #DA1D20;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 35px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-add-cart-detail:hover {
+            background-color: #ba1b1e;
+        }
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #506e96;
+            color: #e6e6e6;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 9999;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 9999;
+        }
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-box {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 35px 40px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .modal-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 30px;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .btn-modal-batal {
+            background-color: #062C5E;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-modal-keluar {
+            background-color: #DA1D20;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .toast-notif {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #506e96;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 10000;
+        }
+        .toast-notif.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            background-color: #062C5E;
+            color: #ffffff;
+            padding: 30px 0 0 0;
+            margin-top: auto;
+        }
+        .footer-content {
+            max-width: 1200px;
+            min-height: 200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .footer-brand p {
+            font-size: 13px;
+            color: #ffffff;
+            margin-top: 12px;
+            line-height: 1.5;
+            max-width: 250px;
+        }
+        .footer-section h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 25px; }
+        .footer-section ul li a { color: #94a3b8; text-decoration: none; font-size: 13px; }
+        .footer-section ul li a:hover { color: #ffffff; }
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .footer-bottom {
+            width: 100%;
+            margin: 0;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #000000;
+            font-size: 13px;
+            color: #ffffff;
+            background-color: #000000;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .detail-container { grid-template-columns: 1fr; gap: 30px; margin: 30px auto; }
+            .detail-img-box { height: 280px; }
+            .footer-content { grid-template-columns: 1fr; padding: 0 20px; gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="beranda.html" class="logo-container">
+            <img src="logo.png" alt="Logo Frozzy" class="logo-img">
+            <div class="logo-text">
+                <h1>Frozzy</h1>
+                <p>Freshly Frozen, Ready to Serve</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="beranda.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li>
+                <a href="keranjang.html" class="nav-icon-link" title="Keranjang">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+            </li>
+            <li class="dropdown-user">
+                <a href="#" class="nav-icon-link" title="Akun">
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+                <ul class="dropdown-menu" id="user-dropdown">
+                    <li><a href="profil.html"><i class="fa-regular fa-user"></i> Profil Saya</a></li>
+                    <li><a href="pesanan.html"><i class="fa-solid fa-box"></i> Pesanan Saya</a></li>
+                    <li><a href="#" onclick="bukaModalLogout(event)"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="detail-container">
+        <div class="detail-img-box">
+            <img id="prod-img" src="nugget.png" alt="Gambar Produk">
+        </div>
+        <div class="detail-info">
+            <h2 class="detail-title" id="prod-name">Nugget Ayam Premium 500gr</h2>
+            <div class="detail-price" id="prod-price">Rp 35.000</div>
+            <p class="detail-desc" id="prod-desc">
+                Nugget ayam berbahan daging ayam pilihan, renyah di luar dan lembut di dalam. Dibekukan cepat untuk menjaga cita rasa, nutrisi, dan kualitas. Tanpa pengawet, sudah bersertifikat halal, siap goreng dalam 5-7 menit. Cocok untuk camilan, bekal sekolah, atau lauk praktis keluarga.
+            </p>
+            <div class="detail-komposisi-title">Komposisi :</div>
+            <div class="detail-komposisi" id="prod-komposisi">
+                Daging ayam, tepung roti, tepung terigu, telur, bumbu rempah, garam, minyak nabati.
+            </div>
+
+            <div class="action-row">
+                <div class="qty-box">
+                    <button class="qty-btn" onclick="kurangQty()">-</button>
+                    <input type="text" class="qty-input" id="qty-input" value="1" readonly>
+                    <button class="qty-btn" onclick="tambahQty()">+</button>
+                </div>
+                <button class="btn-add-cart-detail" onclick="masukkanKeranjangDariDetail()">Masukkan Keranjang</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast">Produk ditambahkan ke keranjang!</div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <img src="logo2.png" alt="Logo Frozzy" class="logo-img">
+                    <div class="logo-text">
+                        <h1 style="color: #ffffff;">Frozzy</h1>
+                    </div>
+                </div>
+                <p>Penyedia makanan beku higienis, praktis, &amp; premium</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Jelajah</h4>
+                <ul>
+                    <li><a href="beranda.html">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Hubungi Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fa-solid fa-envelope"></i> frozzy@frozen.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Jl. Bromo No. 27, Malang, Jawa Timur</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Ikuti Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-brands fa-instagram"></i> @frozzy.official.mlg</li>
+                    <li><i class="fa-brands fa-tiktok"></i> @frozzy.frozenfood.mlg</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0821-7101-7051</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            Copyright &copy; 2026 Frozzy. All rights reserved.
+        </div>
+    </footer>
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-box">
+            <p class="modal-text">Apakah Anda yakin ingin keluar dari akun?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-batal" onclick="tutupModalLogout()">Batal</button>
+                <button type="button" class="btn-modal-keluar" onclick="eksekusiLogout()">Keluar</button>
+            </div>
+        </div>
+    </div>
+    <div class="toast-notif" id="toastNotif">Notifikasi</div>
+
+    <script>
+        // Data Produk Dinamis Berdasarkan URL Query
+        const databaseProduk = {
+            'nugget': {
+                nama: 'Chicken Nugget 500g',
+                harga: 35000,
+                gambar: 'nugget.png',
+                desc: 'Nugget ayam berbahan daging ayam pilihan, renyah di luar dan lembut di dalam. Dibekukan cepat untuk menjaga cita rasa, nutrisi, dan kualitas. Tanpa pengawet, sudah bersertifikat halal, siap goreng dalam 5-7 menit.',
+                komposisi: 'Daging ayam, tepung roti, tepung terigu, telur, bumbu rempah, garam, minyak nabati.'
+            },
+            'sosis': {
+                nama: 'Sosis Sapi 400g',
+                harga: 38000,
+                gambar: 'sosis.png',
+                desc: 'Sosis sapi pilihan berkualitas tinggi dengan citarasa gurih dan tekstur yang padat. Sangat nikmat dibakar, digoreng, atau dicampur ke dalam masakan sup dan nasi goreng.',
+                komposisi: 'Daging sapi, protein kedelai, air, garam, bumbu rempah alami.'
+            },
+            'fries': {
+                nama: 'French Fries 1kg',
+                harga: 27000,
+                gambar: 'kentang.png',
+                desc: 'Kentang goreng beku siap saji potongan lurus yang renyah di luar dan empuk di dalam. Praktis dan cepat disajikan sebagai camilan keluarga.',
+                komposisi: 'Kentang pilihan, minyak nabati, dekstrosa.'
+            },
+            'gyoza': {
+                nama: 'Gyoza Ayam 300g',
+                harga: 30000,
+                gambar: 'gyoza.png',
+                desc: 'Dimsum jepang isi ayam dengan kulit tipis yang lembut. Bisa dimasak dengan cara digoreng maupun dikukus sesuai selera.',
+                komposisi: 'Daging ayam, tepung terigu, daun bawang, minyak wijen, kecap asin.'
+            },
+            'bakso': {
+                nama: 'Bakso Ayam 500g',
+                harga: 28000,
+                gambar: 'bakso.png',
+                desc: 'Bakso ayam kenyal dan gurih, sangat lezat diolah menjadi bakso kuah panas, campuran mie instan, atau ditumis.',
+                komposisi: 'Daging ayam, tapioka, bawang putih, garam, penyedap rasa.'
+            },
+            'kebab': {
+                nama: 'Kebab Mini 10 Pcs',
+                harga: 25000,
+                gambar: 'kebab.png',
+                desc: 'Kebab mini praktis dengan isian daging sapi pilihan dan saus istimewa yang dibalut kulit tortilla lembut. Siap panggang kapan saja untuk sarapan atau camilan santai.',
+                komposisi: 'Tortilla, daging sapi cincang, bawang bombay, saus tomat, mayones, keju.'
+            },
+            'karage': {
+                nama: 'Chicken Karage 500g',
+                harga: 35000,
+                gambar: 'karage.png',
+                desc: 'Ayam balut tepung gaya Jepang yang juicy di dalam dan gurih di luar. Sangat praktis, tinggal digoreng sebentar untuk lauk makan siang yang lezat.',
+                komposisi: 'Paha ayam tanpa tulang, tepung maizena, kecap asin, jahe, bawang putih, minyak wijen.'
+            },
+            'siomay': {
+                nama: 'Siomay Trisula 10 Pcs',
+                harga: 45000,
+                gambar: 'siomay.png',
+                desc: 'Siomay ikan lezat berukuran pas dengan tekstur padat dan rasa ikan yang terasa kuat. Cocok dikukus atau digoreng ditemani saus kacang pedas manis.',
+                komposisi: 'Ikan tenggiri, tepung tapioka, daun bawang, putih telur, bumbu rempah.'
+            },
+            'dimsum': {
+                nama: 'Dimsum Ayam 20 Pcs',
+                harga: 29000,
+                gambar: 'dimsum.png',
+                desc: 'Aneka dimsum ayam premium bertekstur lembut dengan isian padat. Lezat disajikan selagi hangat bersama saus sambal khas dimsum.',
+                komposisi: 'Daging ayam, udang (opsional), tepung sagu, minyak wijen, kulit dimsum, wortel.'
+            },
+            'patties': {
+                nama: 'Beef Patties 500g / 10 Pcs',
+                harga: 37000,
+                gambar: 'patties.png',
+                desc: 'Daging burger sapi lezat dan juicy, siap dipanggang atau digoreng untuk membuat burger ala restoran di rumah dengan cepat.',
+                komposisi: 'Daging sapi giling, tepung panir, garam, lada hitam, bawang bombay bubuk.'
+            },
+            'maryam': {
+                nama: 'Roti Maryam Premium 5 Pcs',
+                harga: 28000,
+                gambar: 'maryam.png',
+                desc: 'Roti maryam (cane) khas Timur Tengah yang berlapis-lapis, empuk, dan gurih. Nikmat disantap polos atau diberi tambahan topping manis maupun asin.',
+                komposisi: 'Tepung terigu, mentega, susu, telur, garam, air.'
+            },
+            'strawberry': {
+                nama: 'Strawberry 500g',
+                harga: 24000,
+                gambar: 'strawberry.png',
+                desc: 'Buah strawberry segar pilihan yang langsung dibekukan untuk menjaga kesegaran, rasa manis-asam alami, serta kandungan vitaminnya. Cocok untuk dibuat jus, smoothies, atau selai.',
+                komposisi: '100% Buah strawberry segar beku.'
+            },
+            'sosis-ayam': {
+                nama: 'Sosis Ayam 400g',
+                harga: 35000,
+                gambar: 'sosis-ayam.png',
+                desc: 'Sosis ayam lembut dengan rasa gurih yang disukai anak-anak maupun dewasa. Sangat praktis sebagai bahan tambahan masakan atau camilan goreng.',
+                komposisi: 'Daging ayam, protein nabati, air, pati jagung, garam, bumbu rasa ayam.'
+            }
+
+        };
+
+        // Ambil parameter produk dari URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const kodeProduk = urlParams.get('produk') || 'nugget';
+
+        let produkAktif = databaseProduk[kodeProduk] || databaseProduk['nugget'];
+
+        // Tampilkan data ke elemen HTML
+        document.getElementById('prod-img').src = produkAktif.gambar;
+        document.getElementById('prod-img').alt = produkAktif.nama;
+        document.getElementById('prod-name').innerText = produkAktif.nama;
+        document.getElementById('prod-price').innerText = 'Rp ' + produkAktif.harga.toLocaleString('id-ID');
+        document.getElementById('prod-desc').innerText = produkAktif.desc;
+        document.getElementById('prod-komposisi').innerText = produkAktif.komposisi;
+
+        // Pengaturan Qty
+        let qty = 1;
+        function tambahQty() {
+            qty++;
+            document.getElementById('qty-input').value = qty;
+        }
+        function kurangQty() {
+            if (qty > 1) {
+                qty--;
+                document.getElementById('qty-input').value = qty;
+            }
+        }
+
+        // Cart & Badge Logic
+        function getCart() {
+            let cart = localStorage.getItem('frozzy_cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('frozzy_cart', JSON.stringify(cart));
+            updateBadge();
+        }
+
+        function updateBadge() {
+            const cart = getCart();
+            let totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            if (badge) {
+                badge.innerText = totalItems;
+                badge.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function masukkanKeranjangDariDetail() {
+            let cart = getCart();
+            let existingItem = cart.find(item => item.nama === produkAktif.nama);
+
+            if (existingItem) {
+                existingItem.qty += qty;
+            } else {
+                cart.push({
+                    nama: produkAktif.nama,
+                    harga: produkAktif.harga,
+                    gambar: produkAktif.gambar,
+                    qty: qty,
+                    checked: true
+                });
+            }
+
+            saveCart(cart);
+
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.innerText = `"${produkAktif.nama}" (${qty} pcs) berhasil ditambahkan ke keranjang!`;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            }
+        }
+
+        // Toast & Logout Modal Helper
+        function showToast(pesan) {
+            const toastNotif = document.getElementById('toastNotif');
+            if (toastNotif) {
+                toastNotif.innerText = pesan;
+                toastNotif.classList.add('show');
+                setTimeout(() => {
+                    toastNotif.classList.remove('show');
+                }, 2000);
+            }
+        }
+
+        function bukaModalLogout(e) {
+            e.preventDefault();
+            const modal = document.getElementById('logoutModal');
+            if (modal) modal.classList.add('show');
+        }
+
+        function tutupModalLogout() {
+            const modal = document.getElementById('logoutModal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        function eksekusiLogout() {
+            tutupModalLogout();
+            localStorage.removeItem('frozzy_is_logged_in');
+            showToast('Berhasil keluar dari akun');
+            setTimeout(() => {
+                window.location.href = 'beranda1.html';
+            }, 1200);
+        }
+
+        window.addEventListener('DOMContentLoaded', updateBadge);
+    </script>
+</body>
+</html>

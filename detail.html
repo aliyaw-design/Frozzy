@@ -436,10 +436,34 @@
         }
 
         @media (max-width: 768px) {
-            .navbar { padding: 15px 20px; }
-            .detail-container { grid-template-columns: 1fr; gap: 30px; margin: 30px auto; }
-            .detail-img-box { height: 280px; }
-            .footer-content { grid-template-columns: 1fr; padding: 0 20px; gap: 24px; }
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+            .detail-container { 
+                grid-template-columns: 1fr; 
+                gap: 30px; 
+                margin: 30px auto; 
+            }
+            .detail-img-box { 
+                height: 280px; 
+            }
+            .footer-content { 
+                grid-template-columns: 1fr; 
+                padding: 0 20px; 
+                gap: 24px; 
+            }
+
         }
     </style>
 </head>
@@ -496,7 +520,7 @@
                     <input type="text" class="qty-input" id="qty-input" value="1" readonly>
                     <button class="qty-btn" onclick="tambahQty()">+</button>
                 </div>
-                <button class="btn-add-cart-detail" onclick="masukkanKeranjangDariDetail()">Masukkan Keranjang</button>
+                <button class="btn-add-cart-detail" onclick="masukkanKeranjangDariDetail()">+ Keranjang</button>
             </div>
         </div>
     </main>

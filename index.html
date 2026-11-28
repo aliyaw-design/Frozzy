@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frozzy - Beranda</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #062C5E;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            color: #062C5E;
+            display: flex;
+            padding: 12px 62px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            align-items: center;
+            gap: 12px;
+            display: flex;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #062C5E;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #062C5E;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color:#062C5E;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #199FD4;
+            font-weight: 600;
+        }
+
+        .btn-nav-daftar {
+            background-color: #446B9F;
+            color: #ffffff !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-nav-daftar:hover {
+            background-color: #334f74;
+            color: #ffffff !important;
+        }
+        .hero-section {
+            width: 100%;
+            max-width: 100%px;
+            height: 411px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .hero-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .section-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #062C5E;
+        }
+        .see-all-link {
+            font-size: 13px;
+            font-weight: 500;
+            color: #199FD4;
+            text-decoration: underline;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .see-all-link:hover {
+            color: #1b7396;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+        .product-card {
+            background-color: #E6F2FF;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+        .product-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .product-img {
+            width: 100%;
+            max-width: 185px;
+            height: 124px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #ffffff;
+            margin-bottom: 11px;
+        }
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 8px;
+        }
+        .product-price {
+            font-size: 13px;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 30px;
+        }
+        .btn-add-cart {
+            margin-top: auto;
+            width: 185px;
+            background-color: #DA1D20;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            text-align: center;
+        }
+        .btn-add-cart:hover {
+            background-color: #ba1b1e;
+        }
+        .features-strip {
+            background-color: #CCE4FF;
+            padding: 70px 30px;
+            margin: 10px 0;
+            max-width: 100%;
+            height: 230px;
+        }
+        .features-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .feature-icon-circle {
+            width: 74px;
+            height: 74px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .feature-text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 4px;
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            color: #000000;
+            line-height: 1.5;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .review-card {
+            background-color: #E6F2FF;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .review-card:hover {
+            transform: translateY(-3px);
+        }
+        .stars {
+            color: #FCD53F;
+            font-size: 25px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            border-radius: 4px;
+        }
+        .review-text {
+            font-size: 13px;
+            color: #000000;
+            line-height: 1.5;
+            margin-bottom: 17px;
+        }
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .reviewer-avatar-img {
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+        .reviewer-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000000;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #506e96;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 9999;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            background-color: #062C5E;
+            color: #ffffff;
+            padding: 30px 0 0 0;
+            margin-top: auto;
+        }
+        .footer-content {
+            max-width: 1200px;
+            min-height: 200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            color: #ffffff;
+            margin-top: 12px;
+            line-height: 1.5;
+            max-width: 250px;
+        }
+
+        .footer-section h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+        .footer-section ul { 
+            list-style: none;
+        }
+        .footer-section ul li {
+            margin-bottom: 25px;
+        }
+        .footer-section ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .footer-section ul li a:hover {
+            color: #ffffff;
+        }
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            margin: 0;
+            text-align: center;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            border-top: 1px solid #000000;
+            font-size: 13px;
+            color: #ffffff;
+            background-color: #000000;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .hero-section {
+                height: 180px; 
+            }
+
+            .section-container {
+                padding: 35px 16px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .product-card {
+                padding: 12px;
+            }
+
+            .product-img {
+                max-width: 100%;
+                height: 110px;
+            }
+
+            .btn-add-cart {
+                font-size: 14px;
+                padding: 8px;
+            }
+            .features-strip {
+                padding: 30px 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature-icon-circle {
+                width: 56px;
+                height: 56px;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+                gap: 24px;
+            }
+
+            .toast {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+                text-align: center;
+            }   
+        }
+    </style>
+    
+</head>
+<body>
+    <nav class="navbar">
+        <a href="beranda.html" class="logo-container">
+            <img src="logo.png" alt="Frozzy Logo" class="logo-img">
+            <div class="logo-text">
+                <h1>Frozzy</h1>
+                <p>Freshly Frozen, Ready to Serve</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="beranda1.html" class="active">Beranda</a></li>
+            <li><a href="katalog1.html">Katalog</a></li>
+            <li id="nav-right-section">
+                <a href="regis.html" class="btn-nav-daftar" id="btn-daftar-nav">Daftar</a>
+            </li>
+        </ul>
+    </nav>
+    </header>
+    <section class="hero-section">
+        <img src="banner-hero.png" alt="Banner Hero Frozzy">
+    </section>
+    <section class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">Produk Terlaris</h2>
+            <a href="katalog1.html" class="see-all-link">Lihat Semua Produk <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <a href="detail.html?produk=nugget" class="product-link">
+                    <img src="nugget.png" alt="Chicken Nugget 500g" class="product-img">
+                    <div class="product-name">Chicken Nugget 500g</div>
+                    <div class="product-price">Rp 35.000</div>
+                </a>
+                <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+            </div>
+            <div class="product-card">
+                <a href="detail.html?produk=sosis" class="product-link">
+                    <img src="sosis.png" alt="Sosis Sapi 400g" class="product-img">
+                    <div class="product-name">Sosis Sapi 400g</div>
+                    <div class="product-price">Rp 38.000</div>
+                </a>
+                <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+            </div>
+            <div class="product-card">
+                <a href="detail.html?produk=fries" class="product-link">
+                    <img src="kentang.png" alt="French Fries 1kg" class="product-img">
+                    <div class="product-name">French Fries 1kg</div>
+                    <div class="product-price">Rp 27.000</div>
+                </a>
+                <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+            </div>
+            <div class="product-card">
+                <a href="detail.html?produk=gyoza" class="product-link">
+                    <img src="gyoza.png" alt="Gyoza Ayam 300g" class="product-img">
+                    <div class="product-name">Gyoza Ayam 300g</div>
+                    <div class="product-price">Rp 30.000</div>
+                </a>
+                <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+            </div>
+            <div class="product-card">
+                <a href="detail.html?produk=bakso" class="product-link">
+                    <img src="bakso.png" alt="Bakso Ayam 500g" class="product-img">
+                    <div class="product-name">Bakso Ayam 500g</div>
+                    <div class="product-price">Rp 28.000</div>
+                </a>
+                <button class="btn-add-cart" onclick="tampilNotifLogin()">+ Keranjang</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-strip">
+        <div class="features-grid">
+            <div class="feature-item">
+                <img src="ikon-fitur-1.png" alt="Premium Quality" class="feature-icon-circle">
+                <div class="feature-text">
+                    <h4>Premium Quality</h4>
+                    <p>100% fresh and hygienically frozen</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <img src="ikon-fitur-2.png" alt="Express Delivery" class="feature-icon-circle">
+                <div class="feature-text">
+                    <h4>Express Delivery</h4>
+                    <p>Fast shipping to keep your food perfectly frozen</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <img src="ikon-fitur-3.png" alt="Easy & Ready to Cook" class="feature-icon-circle">
+                <div class="feature-text">
+                    <h4>Easy &amp; Ready to Cook</h4>
+                    <p>Save your time with our practical meals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">Ulasan Pelanggan</h2>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">Nuggetnya empuk pas banget rasanya, sangat praktis buat sarapan anak-anak.</p>
+                </div>
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar"><i class="fa-regular fa-circle-user"></i></div>
+                    <span class="reviewer-name">Siti Rahayu</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">Nuggetnya empuk pas banget rasanya, sangat praktis buat sarapan anak-anak.</p>
+                </div>
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar"><i class="fa-regular fa-circle-user"></i></div>
+                    <span class="reviewer-name">Budi</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">Nuggetnya empuk pas banget rasanya, sangat praktis buat sarapan anak-anak.</p>
+                </div>
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar"><i class="fa-regular fa-circle-user"></i></div>
+                    <span class="reviewer-name">Yanti</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">Nuggetnya empuk pas banget rasanya, sangat praktis buat sarapan anak-anak.</p>
+                </div>
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar"><i class="fa-regular fa-circle-user"></i></div>
+                    <span class="reviewer-name">Diah</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">Nuggetnya empuk pas banget rasanya, sangat praktis buat sarapan anak-anak.</p>
+                </div>
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar"><i class="fa-regular fa-circle-user"></i></div>
+                    <span class="reviewer-name">Putri</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">Nuggetnya empuk pas banget rasanya, sangat praktis buat sarapan anak-anak.</p>
+                </div>
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar"><i class="fa-regular fa-circle-user"></i></div>
+                    <span class="reviewer-name">Sinta</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">Nuggetnya empuk pas banget rasanya, sangat praktis buat sarapan anak-anak.</p>
+                </div>
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar"><i class="fa-regular fa-circle-user"></i></div>
+                    <span class="reviewer-name">Santosa</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">Nuggetnya empuk pas banget rasanya, sangat praktis buat sarapan anak-anak.</p>
+                </div>
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar"><i class="fa-regular fa-circle-user"></i></div>
+                    <span class="reviewer-name">Septo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="toast" id="toast-notification">Silahkan daftar/login terlebih dahulu</div>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <img src="logo2.png" alt="Frozzy Logo" class="logo-img">
+                </div>
+                <p>Penyedia makanan beku higienis, praktis, & premium</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Jelajah</h4>
+                <ul>
+                    <li><a href="beranda.html">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Hubungi Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fa-solid fa-envelope"></i> frozzy@frozen.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Jl. Bromo No. 27, Malang, Jawa Timur</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Ikuti Kami</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-brands fa-instagram"></i> @frozzy.official.mlg</li>
+                    <li><i class="fa-brands fa-tiktok"></i> @frozzy.frozenfood.mlg</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0821-7101-7051</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            Copyright © 2026 Frozzy. All rights reserved.
+        </div>
+    </footer>
+    <script>
+        function tampilNotifLogin() {
+            const toast = document.getElementById('toast-notification');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2700);
+        }
+    </script>
+</body>
+</html>

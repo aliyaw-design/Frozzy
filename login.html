@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-         * {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -47,7 +47,7 @@
             justify-content: space-evenly;
             max-width: 1300px;
             width: 100%;
-            margin: 0 ;
+            margin: 0 auto;
         }
 
         .brand-section {
@@ -240,6 +240,42 @@
             text-decoration: underline;
             font-weight: 700;
         }
+
+        /* Penyesuaian khusus HP agar desain aslimu tidak pecah */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            .main-container {
+                flex-direction: column;
+                justify-content: center;
+                padding: 20px 16px;
+                gap: 20px;
+            }
+            .brand-section {
+                margin: 0;
+            }
+            .brand-logo {
+                width: 120px;
+                height: 120px;
+                margin-bottom: 15px;
+            }
+            .brand-title {
+                font-size: 24px;
+            }
+            .brand-subtitle {
+                font-size: 15px;
+            }
+            .login-card {
+                min-width: 100%;
+                height: auto;
+                padding: 30px 20px;
+                margin-top: 0;
+            }
+            .login-header {
+                margin-bottom: 30px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -300,7 +336,7 @@
                 Belum punya akun? <a href="regis.html">Daftar di sini</a>
             </div>
         </div>
-    </main>
+    </div>
     
     <script>
         const togglePassword = document.querySelector('#togglePassword');
